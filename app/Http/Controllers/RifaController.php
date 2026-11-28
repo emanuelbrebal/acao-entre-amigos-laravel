@@ -2,16 +2,19 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\CriarRifa;
 use App\Http\Requests\CreateRaffleRequest;
 use App\Models\Numero;
-use App\Models\Rifa;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class RifaController extends Controller
 {
-    public function store(CreateRaffleRequest $request)
+    public function store(CreateRaffleRequest $request, CriarRifa $criarRifa)
     {
+        $instituicao = Auth::guard('instituicao')->user();
+        abort_unless($instituicao, 403);
+
         try {
             $validated = $request->validated();
 
@@ -28,7 +31,7 @@ class RifaController extends Controller
                 $validated['imagem'] = $imageName;
             }
 
-            Rifa::create($validated);
+            $criarRifa->execute($instituicao->id, $validated);
 
             return redirect()->route('redirecionarHome')->with('success', 'Rifa criada com sucesso!');
         } catch (\Exception $e) {
