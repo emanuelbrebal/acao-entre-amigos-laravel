@@ -3,14 +3,13 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Support\Facades\Auth;
 
 class ComprarNumerosRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        // Só comprador (guard `usuarios`) compra; instituição recebe 403.
-        return Auth::guard('usuarios')->check();
+        // Só comprador compra; organizador recebe 403.
+        return $this->user()?->isComprador() ?? false;
     }
 
     /**

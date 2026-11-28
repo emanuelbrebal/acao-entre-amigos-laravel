@@ -1,23 +1,31 @@
 <?php
 
-use App\Http\Controllers\LoginController;
+use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RifaController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 Route::get('/', fn () => Inertia::render('welcome'))->name('home');
 
-// Placeholders Inertia (as telas reais chegam nas AEA-10 e AEA-11).
-Route::get('/rifas', fn () => Inertia::render('rifas/index'))->name('redirecionarHome');
-Route::get('/login', fn () => Inertia::render('auth/login'))->name('redirecionarLogin');
+// Placeholder: a listagem real chega na AEA-11.
+Route::get('/rifas', fn () => Inertia::render('rifas/index'))->name('rifas.index');
 
-Route::controller(LoginController::class)->group(function () {
-    Route::post('/criar-registro', 'criarRegistro')->name('criarRegistro');
-    Route::post('/fazer-login', 'fazerLogin')->name('fazerLogin');
-    Route::post('/logout', 'fazerLogout')->name('fazerLogout');
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
+    Route::post('/login', [AuthenticatedSessionController::class, 'store'])->middleware('throttle:5,1');
+    Route::get('/registro', [RegisteredUserController::class, 'create'])->name('register');
+    Route::post('/registro', [RegisteredUserController::class, 'store']);
 });
 
-Route::controller(RifaController::class)->middleware('usuarioLogado')->group(function () {
-    Route::post('/create-raffle/store', 'store')->name('cadastrarRifa');
-    Route::post('/buy-raffle-numbers', 'buyRaffleNumbers')->name('buyRaffleNumbers');
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
+    Route::patch('/perfil', [ProfileController::class, 'update'])->name('perfil.update');
+
+    // Mutações sempre em POST/PATCH, nunca GET; a autorização está na Policy/FormRequest.
+    Route::post('/create-raffle/store', [RifaController::class, 'store'])->name('cadastrarRifa');
+    Route::post('/buy-raffle-numbers', [RifaController::class, 'buyRaffleNumbers'])->name('buyRaffleNumbers');
+    Route::patch('/rifas/{rifa}/ativar', [RifaController::class, 'ativar'])->name('rifas.ativar');
+    Route::patch('/rifas/{rifa}/desativar', [RifaController::class, 'desativar'])->name('rifas.desativar');
 });

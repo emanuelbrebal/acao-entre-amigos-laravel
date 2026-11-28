@@ -7,58 +7,58 @@ use App\Actions\CriarRifa;
 use App\Exceptions\Compra\CompraException;
 use App\Http\Requests\ComprarNumerosRequest;
 use App\Http\Requests\CreateRaffleRequest;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use App\Models\Rifa;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Gate;
 
 class RifaController extends Controller
 {
-    public function store(CreateRaffleRequest $request, CriarRifa $criarRifa)
+    public function store(CreateRaffleRequest $request, CriarRifa $criarRifa): RedirectResponse
     {
-        $instituicao = Auth::guard('instituicao')->user();
-        abort_unless($instituicao, 403);
-
         try {
             $validated = $request->validated();
 
             if ($request->hasFile('imagem') && $request->file('imagem')->isValid()) {
-
                 $requestImage = $request->file('imagem');
-
-                $extension = $requestImage->extension();
-
-                $imageName = md5($requestImage->getClientOriginalName()).'-'.strtotime('now').'.'.$extension;
-
+                $imageName = md5($requestImage->getClientOriginalName()).'-'.strtotime('now').'.'.$requestImage->extension();
                 $requestImage->move(public_path('img/raffles'), $imageName);
-
                 $validated['imagem'] = $imageName;
             }
 
-            $criarRifa->execute($instituicao->id, $validated);
+            $criarRifa->execute($request->user()->id, $validated);
 
-            return redirect()->route('redirecionarHome')->with('success', 'Rifa criada com sucesso!');
+            return redirect()->route('rifas.index')->with('success', 'Rifa criada com sucesso!');
         } catch (\Exception $e) {
             return redirect()->back()->with('error', 'Falha ao criar rifa.');
         }
     }
 
-    public function receberCheckboxes(Request $request)
+    public function buyRaffleNumbers(ComprarNumerosRequest $request, ComprarNumeros $comprarNumeros): RedirectResponse
     {
-        $selecionados = json_decode($request->input('selecionados'), true);
-
-        return $selecionados;
-    }
-
-    public function buyRaffleNumbers(ComprarNumerosRequest $request, ComprarNumeros $comprarNumeros)
-    {
-        $comprador = Auth::guard('usuarios')->user();
-        abort_unless($comprador, 403);
-
         try {
-            $comprarNumeros->execute($comprador, (int) $request->validated('id_rifa'), $request->validated('numeros'));
+            $comprarNumeros->execute($request->user(), (int) $request->validated('id_rifa'), $request->validated('numeros'));
         } catch (CompraException $e) {
             return redirect()->back()->withErrors(['compra' => $e->getMessage()]);
         }
 
         return redirect()->back()->with('success', 'Compra realizada com sucesso!');
+    }
+
+    public function ativar(Rifa $rifa): RedirectResponse
+    {
+        Gate::authorize('ativar', $rifa);
+
+        $rifa->forceFill(['ativado' => true])->save();
+
+        return back()->with('success', 'Rifa ativada.');
+    }
+
+    public function desativar(Rifa $rifa): RedirectResponse
+    {
+        Gate::authorize('desativar', $rifa);
+
+        $rifa->forceFill(['ativado' => false])->save();
+
+        return back()->with('success', 'Rifa desativada.');
     }
 }

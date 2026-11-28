@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('rifa', function (Blueprint $table) {
-            $table->boolean('ativado')->default(true)->after('id_instituicao');
+            $table->boolean('ativado')->default(true)->after('organizador_id');
         });
     }
 

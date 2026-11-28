@@ -1,4 +1,4 @@
-import { Head, Link, usePage } from '@inertiajs/react';
+import { Head, Link, router, usePage } from '@inertiajs/react';
 
 import type { SharedData } from '@/types';
 
@@ -21,7 +21,16 @@ export default function Welcome() {
                         Ver rifas
                     </Link>
                     {auth.user ? (
-                        <span className="text-slate-600">Olá, {auth.user.name}</span>
+                        <>
+                            <span className="text-slate-600">Olá, {auth.user.name}</span>
+                            <button
+                                type="button"
+                                onClick={() => router.post('/logout')}
+                                className="font-medium text-indigo-700 underline"
+                            >
+                                Sair
+                            </button>
+                        </>
                     ) : (
                         <Link href="/login" className="font-medium text-indigo-700 underline">
                             Entrar

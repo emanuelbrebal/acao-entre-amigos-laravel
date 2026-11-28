@@ -24,7 +24,7 @@ it('grava os números e o comprador numa compra simples', function () {
 
     $gravados = Numero::where('id_rifa', $rifa->id)->where('comprado', true)->orderBy('descricao')->get();
     expect($gravados->pluck('descricao')->map(fn ($d) => (int) $d)->all())->toBe([3, 5, 7])
-        ->and($gravados->every(fn ($n) => $n->comprador === $ana->id))->toBeTrue()
+        ->and($gravados->every(fn ($n) => $n->comprador_id === $ana->id))->toBeTrue()
         ->and(Numero::where('id_rifa', $rifa->id)->where('comprado', false)->count())->toBe(97);
 });
 
@@ -50,7 +50,7 @@ it('recusa número já vendido e não grava nenhum da mesma compra', function ()
             ->and($e->getMessage())->toBe('A cota 5 já foi vendida.');
     }
 
-    expect(Numero::where('comprador', $bia->id)->count())->toBe(0)
+    expect(Numero::where('comprador_id', $bia->id)->count())->toBe(0)
         ->and(Numero::where('id_rifa', $rifa->id)->where('comprado', true)->count())->toBe(1);
 });
 

@@ -22,10 +22,9 @@ return new class extends Migration
             $table->string('imagem')->nullable();
 
             $table->unsignedBigInteger('id_usuario_vencedor')->nullable();
-            $table->foreign('id_usuario_vencedor')->references('id')->on('usuarios');
+            $table->foreign('id_usuario_vencedor')->references('id')->on('users');
 
-            $table->unsignedBigInteger('id_instituicao')->nullable();
-            $table->foreign('id_instituicao')->references('id')->on('instituicao');
+            $table->foreignId('organizador_id')->constrained('users');
 
             $table->timestamps();
         });
