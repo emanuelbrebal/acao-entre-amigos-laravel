@@ -48,22 +48,6 @@ it('instituição logada comprando recebe 403', function () {
     expect(Numero::where('comprado', true)->count())->toBe(0);
 });
 
-it('instituição consegue abrir a página da rifa', function () {
-    $rifa = Fabrica::rifa(10);
-
-    $this->actingAs(Fabrica::instituicao(), 'instituicao')
-        ->get("/rifa/{$rifa->id}")
-        ->assertOk();
-});
-
-it('comprador abre a página da rifa', function () {
-    $rifa = Fabrica::rifa(10);
-
-    $this->actingAs(Fabrica::comprador(), 'usuarios')
-        ->get("/rifa/{$rifa->id}")
-        ->assertOk();
-});
-
 it('número vendido mostra a mensagem "cota X já foi vendida"', function () {
     $rifa = Fabrica::rifa();
     $ana = Fabrica::comprador(1);

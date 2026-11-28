@@ -41,8 +41,22 @@ jobs:
           extensions: pdo_pgsql, pgsql
           coverage: none
 
-      - name: Instalar dependências
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências PHP
         run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Instalar dependências JS
+        run: npm ci
+
+      - name: Front (build, tipos e lint)
+        run: |
+          npm run build
+          npx tsc --noEmit
+          npm run lint
 
       - name: Pint
         run: ./vendor/bin/pint --test
