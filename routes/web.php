@@ -10,6 +10,7 @@ use Inertia\Inertia;
 Route::get('/', fn () => Inertia::render('welcome'))->name('home');
 
 Route::get('/rifas', [RifaController::class, 'index'])->name('rifas.index');
+Route::get('/rifas/{rifa}', [RifaController::class, 'show'])->whereNumber('rifa')->name('rifas.show');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
