@@ -23,7 +23,7 @@ class LoginRequest extends FormRequest
     {
         $rules = [
             'password' => 'required|string',
-            'tipo_usuario' => 'required|in:cpf,cnpj'
+            'tipo_usuario' => 'required|in:cpf,cnpj',
         ];
 
         if ($this->tipo_usuario == 'cpf') {

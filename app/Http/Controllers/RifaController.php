@@ -6,8 +6,6 @@ use App\Http\Requests\CreateRaffleRequest;
 use App\Models\Numero;
 use App\Models\Pedido;
 use App\Models\Rifa;
-
-use Illuminate\Container\Attributes\DB;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -24,13 +22,13 @@ class RifaController extends Controller
 
                 $extension = $requestImage->extension();
 
-                $imageName = md5($requestImage->getClientOriginalName()) . '-' . strtotime("now") . "." . $extension;
+                $imageName = md5($requestImage->getClientOriginalName()).'-'.strtotime('now').'.'.$extension;
 
                 $requestImage->move(public_path('img/raffles'), $imageName);
 
                 $validated['imagem'] = $imageName;
             }
-            
+
             Rifa::create($validated);
 
             return redirect()->route('redirecionarHome')->with('success', 'Rifa criada com sucesso!');
@@ -42,6 +40,7 @@ class RifaController extends Controller
     public function receberCheckboxes(Request $request)
     {
         $selecionados = json_decode($request->input('selecionados'), true);
+
         return $selecionados;
     }
 
@@ -56,14 +55,15 @@ class RifaController extends Controller
                 'descricao' => trim($numero),
                 'id_rifa' => $idRifa,
                 'comprado' => true,
-                'comprador' => $user->id
+                'comprador' => $user->id,
             ]);
 
             Pedido::create([
                 'user_id' => $user->id,
-                'numero_id' => $numeroModel->id
+                'numero_id' => $numeroModel->id,
             ]);
         }
+
         return redirect()->back()->with('success', 'Compra realizada com sucesso!');
     }
 

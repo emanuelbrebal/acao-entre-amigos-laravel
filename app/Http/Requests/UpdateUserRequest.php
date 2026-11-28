@@ -14,6 +14,7 @@ class UpdateUserRequest extends FormRequest
     {
         return true;
     }
+
     /**
      * Get the validation rules that apply to the request.
      *
@@ -32,18 +33,17 @@ class UpdateUserRequest extends FormRequest
         return [
             'nome' => 'nullable|string|min:3|max:255|regex:/^[\pL\s]+$/u',
             'cpf' => [
-            'nullable',
-            'string',
-            'digits:11',
-            Rule::unique('usuarios', 'cpf')->ignore($this->id),
-        ],
+                'nullable',
+                'string',
+                'digits:11',
+                Rule::unique('usuarios', 'cpf')->ignore($this->id),
+            ],
             'email' => 'nullable|email|max:255',
             'celular' => 'nullable|string|min:10|max:11',
             'endereco' => 'nullable|string|max:255',
 
         ];
     }
-
 
     public function messages(): array
     {

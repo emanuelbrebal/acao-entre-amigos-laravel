@@ -2,12 +2,12 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class Instituicao extends Authenticatable
 {
     protected $table = 'instituicao';
+
     protected $fillable = [
         'nome',
         'cnpj',
@@ -15,7 +15,7 @@ class Instituicao extends Authenticatable
         'celular',
         'endereco',
         'password',
-        'id_rifa'
+        'id_rifa',
     ];
 
     public function rifa()

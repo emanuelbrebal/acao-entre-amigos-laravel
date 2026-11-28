@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\Instituicao;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class InstituicaoSeeder extends Seeder
@@ -19,7 +18,7 @@ class InstituicaoSeeder extends Seeder
             'email' => 'casadaacacia@gmail.com',
             'celular' => '82999654909',
             'endereco' => 'Rua das aroeiras 243',
-            'password' => bcrypt('123')
+            'password' => bcrypt('123'),
         ]);
 
         Instituicao::create([
@@ -28,7 +27,7 @@ class InstituicaoSeeder extends Seeder
             'email' => 'jamboebom@gmail.com',
             'celular' => '82999644909',
             'endereco' => 'Rua das macaxeiras 12',
-            'password' => bcrypt('123')
+            'password' => bcrypt('123'),
         ]);
     }
 }

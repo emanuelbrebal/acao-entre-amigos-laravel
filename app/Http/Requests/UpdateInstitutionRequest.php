@@ -1,9 +1,9 @@
 <?php
 
 namespace App\Http\Requests;
-use Illuminate\Validation\Rule;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateInstitutionRequest extends FormRequest
 {
@@ -20,24 +20,24 @@ class UpdateInstitutionRequest extends FormRequest
      *
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
      */
-
-     protected function prepareForValidation()
+    protected function prepareForValidation()
     {
         $this->merge([
             'cnpj' => isset($this->cnpj) ? preg_replace('/\D/', '', $this->cnpj) : null,
             'celular' => isset($this->celular) ? preg_replace('/\D/', '', $this->celular) : null,
         ]);
     }
+
     public function rules(): array
     {
         return [
             'nome' => 'nullable|string|max:255',
             'cnpj' => [
-            'nullable',
-            'string',
-            'digits:14',
-            Rule::unique('instituicao', 'cnpj')->ignore($this->id),
-        ],
+                'nullable',
+                'string',
+                'digits:14',
+                Rule::unique('instituicao', 'cnpj')->ignore($this->id),
+            ],
             'email' => 'nullable|email|max:255',
             'celular' => 'nullable|string|digits:11',
             'endereco' => 'nullable|string|max:255',
@@ -45,7 +45,8 @@ class UpdateInstitutionRequest extends FormRequest
         ];
     }
 
-    public function messages(): array {
+    public function messages(): array
+    {
         return [
             'nome.string' => 'O nome da instituição deve ser um texto.',
             'nome.max' => 'O nome da instituição não pode ter mais de 255 caracteres.',

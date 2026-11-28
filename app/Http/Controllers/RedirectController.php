@@ -5,9 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Instituicao;
 use App\Models\Numero;
 use App\Models\Rifa;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
-
+use Illuminate\Support\Facades\Auth;
 
 class RedirectController extends Controller
 {
@@ -18,6 +17,7 @@ class RedirectController extends Controller
             ->where('ativado', true)
             ->orderBy('created_at', 'desc')
             ->get();
+
         return view('main', compact('rifas', 'user'));
     }
 
@@ -26,14 +26,15 @@ class RedirectController extends Controller
         $pesquisa = $request->input('search-bar');
 
         if ($pesquisa) {
-            $rifas = Rifa::where('titulo_rifa', 'ilike', '%' . $pesquisa . '%')
-            ->where('ativado', true)
-            ->get();
+            $rifas = Rifa::where('titulo_rifa', 'ilike', '%'.$pesquisa.'%')
+                ->where('ativado', true)
+                ->get();
         } else {
             $rifas = Rifa::orderBy('created_at', 'desc')
-            ->where('ativado', true)
-            ->get();
+                ->where('ativado', true)
+                ->get();
         }
+
         return view('main', compact('rifas'));
     }
 
@@ -42,6 +43,7 @@ class RedirectController extends Controller
         if (Auth::check()) {
             return redirect()->route('redirecionarHome');
         }
+
         return view('register');
     }
 
@@ -50,12 +52,13 @@ class RedirectController extends Controller
         if (Auth::check()) {
             return redirect()->route('redirecionarHome');
         }
+
         return view('login');
     }
 
     public function redirecionarRifa($id)
     {
-        $rifa  = Rifa::with('instituicao')->where('id', $id)->first();
+        $rifa = Rifa::with('instituicao')->where('id', $id)->first();
         $numero = Numero::where('id_rifa', $id)->get();
         $instituicao = Instituicao::where('id', $rifa->id_instituicao)->first();
         $qtdNum = $rifa->qtd_num;
@@ -70,6 +73,7 @@ class RedirectController extends Controller
     public function redirecionarSobre()
     {
         $user = Auth::guard('usuarios')->user();
+
         return view('about', compact('user'));
     }
 
@@ -77,6 +81,7 @@ class RedirectController extends Controller
     {
         $rifa = Rifa::where('id', $id)->first();
         $numeros = Numero::where('id_rifa', $id);
+
         return view('users.boughtRaffleNumbers');
     }
 
@@ -88,7 +93,7 @@ class RedirectController extends Controller
 
             return view('institutions.createRaffle', [
                 'instituicao_nome' => $instituicao_nome,
-                'instituicao_id' => $instituicao_id
+                'instituicao_id' => $instituicao_id,
             ]);
         } else {
             return;

@@ -29,9 +29,10 @@ class UpdateRaffleRequest extends FormRequest
             'premiacao' => 'nullable|string|max:30',
             'data_sorteio' => 'nullable|date|after_or_equal:today',
             'imagem' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
-            'hora_sorteio' => 'nullable|date_format:H:i'
+            'hora_sorteio' => 'nullable|date_format:H:i',
         ];
     }
+
     public function messages(): array
     {
         return [
