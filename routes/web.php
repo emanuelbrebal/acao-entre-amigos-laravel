@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\CompraController;
+use App\Http\Controllers\CotaController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RifaController;
 use Illuminate\Support\Facades\Route;
@@ -22,6 +23,7 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
+    Route::get('/minhas-cotas', [CotaController::class, 'index'])->name('cotas.index');
     Route::patch('/perfil', [ProfileController::class, 'update'])->name('perfil.update');
 
     // Mutações sempre em POST/PATCH, nunca GET; a autorização está na Policy/FormRequest.
