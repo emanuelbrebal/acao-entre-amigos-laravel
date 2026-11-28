@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -17,7 +18,7 @@ return new class extends Migration
             $table->string('preco_numeros')->nullable();
             $table->string('premiacao')->nullable();
             $table->date('data_sorteio')->nullable();
-            $table->unsignedInteger('qtd_num')->nullable();
+            $table->unsignedInteger('qtd_num');
             $table->string('imagem')->nullable();
 
             $table->unsignedBigInteger('id_usuario_vencedor')->nullable();
@@ -28,6 +29,8 @@ return new class extends Migration
 
             $table->timestamps();
         });
+
+        DB::statement('ALTER TABLE rifa ADD CONSTRAINT rifa_qtd_num_check CHECK (qtd_num BETWEEN 1 AND 1000)');
 
     }
 

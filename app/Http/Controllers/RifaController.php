@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\CreateRaffleRequest;
 use App\Models\Numero;
-use App\Models\Pedido;
 use App\Models\Rifa;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -51,16 +50,11 @@ class RifaController extends Controller
         $selecionados = explode(', ', $request->input('selecionados'));
 
         foreach ($selecionados as $numero) {
-            $numeroModel = Numero::create([
+            Numero::create([
                 'descricao' => trim($numero),
                 'id_rifa' => $idRifa,
                 'comprado' => true,
                 'comprador' => $user->id,
-            ]);
-
-            Pedido::create([
-                'user_id' => $user->id,
-                'numero_id' => $numeroModel->id,
             ]);
         }
 

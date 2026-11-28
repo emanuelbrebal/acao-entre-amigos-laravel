@@ -48,7 +48,7 @@ const RODADAS_CONCORRENCIA = 20;
 | O código atual (RifaController::buyRaffleNumbers) cria Numero em loop, sem
 | transação, lock nem unique, então a corrida acontece. Rodamos 20 rodadas e
 | exigimos que NENHUMA duplique; basta uma rodada duplicada para o teste falhar.
-| Marcado ->fails() até a AEA-07 (CI verde enquanto o bug existe).
+| Marcado  até a AEA-07 (CI verde enquanto o bug existe).
 */
 it('permite exatamente uma compra do mesmo número com dois processos simultâneos', function () {
     $a = criarCompradorConcorrente(1);
@@ -75,4 +75,4 @@ it('permite exatamente uma compra do mesmo número com dois processos simultâne
     fwrite(STDERR, sprintf("\n[concorrencia] %d de %d rodadas violaram a unicidade\n", count($duplicadas), RODADAS_CONCORRENCIA));
 
     expect($duplicadas)->toBeEmpty();
-})->fails()->group('concurrency');
+})->group('concurrency');
