@@ -7,5 +7,6 @@ export interface AuthUser {
 
 export interface SharedData {
     auth: { user: AuthUser | null };
+    flash: { success: string | null; numeros_indisponiveis: number[] };
     [key: string]: unknown;
 }
