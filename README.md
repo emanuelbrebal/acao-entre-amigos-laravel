@@ -1,65 +1,35 @@
-# 🎟️ Ação entre amigos
+# 🎟️ Ação entre Amigos
 
-> Plataforma Full Stack para gestão de rifas digitais.
-> **Contexto:** Este projeto foi um marco fundamental na minha jornada, desenvolvido para consolidar os conhecimentos adquiridos no início do meu estágio em desenvolvimento Web.
+> Plataforma full stack para rifas digitais: o organizador cria a rifa, o comprador escolhe números numa grade e reserva. **A compra é de demonstração: nenhum pagamento é real.**
 
-### 💻 Sobre o Projeto (A Jornada)
+Este foi o meu primeiro grande projeto full stack, feito no começo do estágio para sair da teoria e aplicar PHP, Laravel e MVC num produto de verdade. Hoje ele está sendo modernizado como projeto de portfólio, e este README descreve o que existe agora.
 
-O **Ação entre amigos** nasceu não apenas para resolver o problema de gestão de rifas manuais, mas principalmente como meu **primeiro grande desafio Full Stack**.
+## O que funciona
 
-O objetivo era claro: pegar tudo que eu estava aprendendo no estágio (PHP, Laravel, MVC) e aplicar em um produto real, do zero. Foi neste projeto que saí da teoria e entendi, na prática, como conectar um front-end dinâmico a um banco de dados relacional, lidando com regras de negócio reais.
+- Cadastro e login, com limite de tentativas no login.
+- Listagem de rifas ativas e página da rifa com grade de números (livre, selecionado, vendido e seu).
+- Compra de até 20 números por vez, tudo ou nada, segura contra duas pessoas comprando o mesmo número.
+- Minhas cotas: os números que o comprador reservou.
+- Para o organizador: criar rifa (os números são gerados na criação), listar Minhas rifas, ativar e desativar.
+- Autorização por Policies: só organizador cria rifa e só o dono ativa ou desativa a dele.
 
----
+## Stack
 
-### 🛠 Tecnologias (O Alicerce)
+- **Back-end:** PHP 8.2+ e Laravel 12.
+- **Front-end:** Inertia 2, React 19, TypeScript, Vite e Tailwind 4.
+- **Banco:** PostgreSQL.
+- **Testes:** Pest, com um banco PostgreSQL de teste e CI no GitHub Actions.
 
-Utilizei a stack clássica e robusta que fundamentou minha base como desenvolvedor:
+## A compra sob concorrência
 
-- **Back-end:** PHP 8.2 e Laravel 12 (Framework MVC).
-- **Front-end:** Blade Templates (Renderização no servidor) e Bootstrap 5 (Estilização).
-- **Interatividade:** JavaScript Vanilla (Manipulação do DOM).
-- **Banco de Dados:** PostgreSQL.
+A Action `ComprarNumeros` roda numa transação. Ela trava as linhas pedidas com `SELECT ... FOR UPDATE`, sempre em ordem crescente de número, e só então confere se algum já foi comprado. Quem chega depois espera o commit do primeiro e recebe o erro de número indisponível. A ordem fixa evita deadlock entre compras que se sobrepõem. Existe um teste de concorrência que dispara compras em paralelo e confere que exatamente uma vence.
 
----
+## Diagramas
 
-### ✨ Funcionalidades Entregues
+- [Diagrama do banco de dados](docs/diagramas/banco-de-dados.md)
+- [Diagramas de atividades: criar rifa e comprar números](docs/diagramas/fluxo-de-atividades.md)
 
-Apesar de ser um projeto de aprendizado, foquei em entregar um fluxo completo:
-
-- [x] **Landing Page e design responsivo:** Aprendizados e melhorias em HTML, CSS e JS básicos para solidificar conhecimentos.
-- [x] **CRUD de Campanhas:** Criação, edição e exclusão de rifas.
-- [x] **Grid de Bilhetes:** Geração visual dos números (000 a 999) com status (Livre/Reservado).
-- [x] **Cadastro e Autenticação de Usuários/Admins(Instituições):** CRUD de usuário e autenticação com o próprio laravel em si (método attempt($credentials)).
-- [x] **Buscas** Uso de queries com o Eloquent para filtragem de rifas.
-- [ ] **Filtragem das rifas:** Construção de filtros para melhorar consultas.
-- [x] **Fluxo de Compra:** O usuário pode selecionar números de rifas e "comprar", tornado-os "reservados".
-- [x] **Validação de Dados:** Uso das `Requests` do Laravel para impedir dados inválidos.
-
----
-
-### 🧠 O que eu aprendi (Consolidação)
-
-Este projeto foi minha "escola" para conceitos que uso até hoje:
-
-1. **Arquitetura MVC na Prática:** Foi aqui que entendi de verdade a responsabilidade de cada camada (Model, View, Controller) e por que não devemos misturar lógica de banco de dados na visualização.
-2. **Relacionamentos SQL:** Aprendi a modelar tabelas relacionais (Uma Rifa *tem muitos* Números; Um Número *pertence a* uma Rifa) e tabelas-pivô (Usuários compraram 1 ou muitos números).
-3. **Blade & Componentização:** Como reutilizar pedaços de código HTML (como headers e cards) para não repetir código.
-4. **O problema da Concorrência:** Tive meu primeiro contato com o conceito de *Race Conditions* (o que acontece se duas pessoas clicarem no número 50 ao mesmo tempo?) e comecei a estudar como transações de banco de dados e filas de mensageria resolvem isso.
-
----
-
-### 🚀 Melhorias (Visão de Futuro)
-
-Olhando hoje para este projeto, com a experiência que adquiri, eu implementaria:
-
-- [ ] **Filas (Queues):** Para processar as reservas em segundo plano.
-- [ ] **Implementação de Mutex:** Para evitar race conditions.
-- [ ] **API Rest:** Separar o Back-end do Front-end para permitir um app mobile.
-- [ ] **Testes Automatizados:** Garantir que a lógica de venda nunca quebre.
-
----
-
-### 📦 Como rodar o projeto
+## Como rodar
 
 Requisitos: PHP 8.2+ (extensão `pdo_pgsql`), Composer, Node 20+ e PostgreSQL.
 
@@ -82,3 +52,43 @@ php artisan migrate --seed
 # 5. Inicie o servidor (em outro terminal: npm run dev)
 php artisan serve
 ```
+
+## Testes
+
+```bash
+php artisan test
+```
+
+Os testes usam PostgreSQL de verdade. A suíte inclui o teste de concorrência da compra.
+
+## Telas
+
+As imagens ficam em `docs/screenshots/`, geradas com o app rodando localmente e dados de demonstração. As miniaturas só renderizam aqui depois do merge na branch padrão.
+
+| Tela | Desktop | Celular |
+|---|---|---|
+| Início | [ver](docs/screenshots/01-inicio-desktop.png) | [ver](docs/screenshots/01-inicio-mobile.png) |
+| Login | [ver](docs/screenshots/02-login-desktop.png) | [ver](docs/screenshots/02-login-mobile.png) |
+| Cadastro | [ver](docs/screenshots/03-cadastro-desktop.png) | [ver](docs/screenshots/03-cadastro-mobile.png) |
+| Rifas ativas | [ver](docs/screenshots/04-rifas-desktop.png) | [ver](docs/screenshots/04-rifas-mobile.png) |
+| Grade de números | [ver](docs/screenshots/05-rifa-grade-desktop.png) | [ver](docs/screenshots/05-rifa-grade-mobile.png) |
+| Números selecionados | [ver](docs/screenshots/06-rifa-selecao-desktop.png) | [ver](docs/screenshots/06-rifa-selecao-mobile.png) |
+| Confirmar compra | [ver](docs/screenshots/07-confirmar-compra-desktop.png) | [ver](docs/screenshots/07-confirmar-compra-mobile.png) |
+| Compra concluída | [ver](docs/screenshots/08-compra-concluida-desktop.png) | [ver](docs/screenshots/08-compra-concluida-mobile.png) |
+| Minhas cotas | [ver](docs/screenshots/09-minhas-cotas-desktop.png) | [ver](docs/screenshots/09-minhas-cotas-mobile.png) |
+| Minhas rifas | [ver](docs/screenshots/10-minhas-rifas-desktop.png) | [ver](docs/screenshots/10-minhas-rifas-mobile.png) |
+| Criar rifa | [ver](docs/screenshots/11-criar-rifa-desktop.png) | [ver](docs/screenshots/11-criar-rifa-mobile.png) |
+
+## O que ainda falta
+
+- Pagamento real (hoje a compra só reserva o número).
+- Sorteio e definição do vencedor pela interface (a coluna existe no banco).
+- Filtros e busca de rifas.
+- Fila para processar reservas em segundo plano, se o volume pedir.
+
+## Aprendizados do projeto
+
+1. **MVC na prática:** responsabilidade de cada camada e por que não misturar regra de banco na tela.
+2. **Modelagem relacional:** uma rifa tem muitos números, cada número pertence a uma rifa e pode ter um comprador.
+3. **Concorrência:** o problema de duas pessoas escolherem o número 50 ao mesmo tempo, resolvido com transação e lock de linha.
+4. **Testes:** a lógica de venda ganhou testes automatizados para nunca quebrar sem aviso.
