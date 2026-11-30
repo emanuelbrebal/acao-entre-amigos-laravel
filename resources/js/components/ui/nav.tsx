@@ -20,9 +20,17 @@ export default function Nav({ user }: { user: AuthUser | null }) {
                     Ação entre Amigos
                 </Link>
                 <div className="flex items-center gap-1">
-                    <Link href="/rifas" className={link}>
-                        Rifas
-                    </Link>
+                    <a href="/#como-funciona" className={`${link} hidden md:inline-block`}>
+                        Como funciona
+                    </a>
+                    <a href="/#por-dentro" className={`${link} hidden md:inline-block`}>
+                        Por dentro
+                    </a>
+                    {user && (
+                        <Link href="/rifas" className={link}>
+                            Rifas
+                        </Link>
+                    )}
                     {user?.role === 'organizador' && (
                         <Link href="/minhas-rifas" className={link}>
                             Minhas rifas
