@@ -1,10 +1,84 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/instrument-sans/wght.css';
 
 @source '../views';
 @source '../js';
 
+:root {
+    --bg: #111315;
+    --fg: #f4f4f4;
+    --muted: #a3a7ad;
+    --accent: #fdbe9a;
+    --radius: 999px;
+    --border: 2px;
+}
+
 @theme {
     --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
-        'Segoe UI Emoji';
+        'Instrument Sans Variable', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji';
+    --font-display: 'Archivo Variable', 'Archivo', ui-sans-serif, system-ui, sans-serif;
+    --color-landing-bg: var(--bg);
+    --color-landing-fg: var(--fg);
+    --color-landing-muted: var(--muted);
+    --color-accent: var(--accent);
+}
+
+/* Tema escuro da landing: restrito a .landing para não afetar as demais páginas. */
+.landing {
+    background-color: var(--bg);
+    color: var(--fg);
+    min-height: 100vh;
+    overflow-x: clip;
+}
+
+.landing :focus-visible {
+    outline: var(--border) solid var(--accent);
+    outline-offset: 3px;
+}
+
+.font-display-wide {
+    font-family: var(--font-display);
+    font-stretch: 78%;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+/* Barra de navegação de vidro, com fundo sólido de fallback. */
+.nav-glass {
+    background-color: #1a1d20;
+    border: var(--border) solid rgb(244 244 244 / 0.14);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .nav-glass {
+        background-color: rgb(17 19 21 / 0.6);
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+    }
+}
+
+/* Fundo de pontos, animação lenta e desligada com prefers-reduced-motion. */
+.dots-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(rgb(253 190 154 / 0.35) 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
+    animation: dots-drift 60s linear infinite;
+}
+
+@keyframes dots-drift {
+    to {
+        background-position: 280px 280px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dots-bg {
+        animation: none;
+    }
 }
