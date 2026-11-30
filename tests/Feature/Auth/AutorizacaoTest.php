@@ -7,7 +7,7 @@ use Tests\Support\Fabrica;
 
 it('comprador não cria rifa (403)', function () {
     $this->actingAs(Fabrica::comprador())
-        ->post('/create-raffle/store', ['titulo_rifa' => 'x'])
+        ->post('/rifas', ['titulo_rifa' => 'x'])
         ->assertForbidden();
 });
 
