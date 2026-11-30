@@ -51,3 +51,13 @@ export interface CotasDaRifa {
     numeros: number[];
     chance: number;
 }
+
+export interface MinhaRifa {
+    id: number;
+    titulo: string;
+    ativa: boolean;
+    preco: number;
+    total: number;
+    vendidos: number;
+    arrecadado: number;
+}

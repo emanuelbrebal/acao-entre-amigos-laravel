@@ -20,6 +20,22 @@ export default function Welcome() {
                     <Link href="/rifas" className="font-medium text-indigo-700 underline">
                         Ver rifas
                     </Link>
+                    {auth.user?.role === 'organizador' && (
+                        <Link
+                            href="/minhas-rifas"
+                            className="font-medium text-indigo-700 underline"
+                        >
+                            Minhas rifas
+                        </Link>
+                    )}
+                    {auth.user?.role === 'comprador' && (
+                        <Link
+                            href="/minhas-cotas"
+                            className="font-medium text-indigo-700 underline"
+                        >
+                            Minhas cotas
+                        </Link>
+                    )}
                     {auth.user ? (
                         <>
                             <span className="text-slate-600">Olá, {auth.user.name}</span>
