@@ -1,4 +1,4 @@
-# Ação entre Amigos: diagrama do banco de dados
+# Cravei!: diagrama do banco de dados
 
 > Se o GitHub não renderizar o diagrama, use a versão em PNG: [imagem 1](img/banco-de-dados-1.png).
 

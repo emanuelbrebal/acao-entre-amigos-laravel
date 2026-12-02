@@ -1,4 +1,4 @@
-# Ação entre Amigos: diagramas de atividades
+# Cravei!: diagramas de atividades
 
 > Se o GitHub não renderizar o diagrama, use a versão em PNG: [imagem 1](img/fluxo-de-atividades-1.png) · [imagem 2](img/fluxo-de-atividades-2.png).
 
