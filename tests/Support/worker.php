@@ -29,6 +29,11 @@ try {
 
     $run = match ($target) {
         // Rota real POST /buy-raffle-numbers pelo kernel HTTP (middleware, request, controller e Action).
+        // Action direta: sem HTTP, mede só a transação + lock.
+        'action' => function () use ($args) {
+            $user = \App\Models\Usuarios::findOrFail($args['usuario_id']);
+            app(\App\Actions\ComprarNumeros::class)->execute($user, $args['rifa_id'], $args['numeros']);
+        },
         'http' => function () use ($app, $args) {
             $user = \App\Models\Usuarios::findOrFail($args['usuario_id']);
             Auth::guard('usuarios')->setUser($user);
