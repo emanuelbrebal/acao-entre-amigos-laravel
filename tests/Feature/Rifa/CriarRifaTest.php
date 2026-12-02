@@ -5,6 +5,7 @@ use App\Models\Numero;
 use App\Models\Rifa;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Tests\Support\Fabrica;
 
 function dadosRifa(array $extra = []): array
@@ -24,14 +25,7 @@ function dadosFormulario(array $extra = []): array
     return dadosRifa(['imagem' => UploadedFile::fake()->image('capa.jpg')] + $extra);
 }
 
-afterEach(function () {
-    // O controller move a imagem para public/img/raffles; limpa o que os testes criaram.
-    foreach (Rifa::pluck('imagem') as $imagem) {
-        if ($imagem && file_exists(public_path("img/raffles/{$imagem}"))) {
-            unlink(public_path("img/raffles/{$imagem}"));
-        }
-    }
-});
+beforeEach(fn () => Storage::fake('public'));
 
 it('gera exatamente os números 1..qtd_num, todos livres', function () {
     $rifa = app(CriarRifa::class)->execute(Fabrica::organizador()->id, dadosRifa(['qtd_num' => 50]));
@@ -68,8 +62,8 @@ it('organizador logado cria a rifa com os números', function () {
     $organizador = Fabrica::organizador();
 
     $this->actingAs($organizador)
-        ->post('/create-raffle/store', dadosFormulario(['qtd_num' => 20]))
-        ->assertRedirect(route('rifas.index'))
+        ->post('/rifas', dadosFormulario(['qtd_num' => 20]))
+        ->assertRedirect(route('rifas.minhas'))
         ->assertSessionHas('success');
 
     $rifa = Rifa::sole();
@@ -81,14 +75,14 @@ it('comprador recebe 403 ao criar rifa', function () {
     $comprador = Fabrica::comprador();
 
     $this->actingAs($comprador)
-        ->post('/create-raffle/store', dadosFormulario())
+        ->post('/rifas', dadosFormulario())
         ->assertForbidden();
 
     expect(Rifa::count())->toBe(0);
 });
 
 it('visitante não cria rifa', function () {
-    $this->post('/create-raffle/store', dadosFormulario())->assertRedirect('/login');
+    $this->post('/rifas', dadosFormulario())->assertRedirect('/login');
 
     expect(Rifa::count())->toBe(0);
 });
@@ -98,7 +92,7 @@ it('ignora o organizador_id enviado no corpo', function () {
     $alheio = Fabrica::organizador(2);
 
     $this->actingAs($logada)
-        ->post('/create-raffle/store', dadosFormulario(['organizador_id' => $alheio->id]))
+        ->post('/rifas', dadosFormulario(['organizador_id' => $alheio->id]))
         ->assertSessionHas('success');
 
     expect(Rifa::sole()->organizador_id)->toBe($logada->id);
@@ -106,8 +100,32 @@ it('ignora o organizador_id enviado no corpo', function () {
 
 it('rejeita qtd_num fora de 1..1000 com erro de validação', function (int $qtd) {
     $this->actingAs(Fabrica::organizador())
-        ->post('/create-raffle/store', dadosFormulario(['qtd_num' => $qtd]))
+        ->post('/rifas', dadosFormulario(['qtd_num' => $qtd]))
         ->assertSessionHasErrors('qtd_num');
 
     expect(Rifa::count())->toBe(0);
 })->with([0, 1001]);
+
+it('guarda a imagem no disk public com nome gerado', function () {
+    $this->actingAs(Fabrica::organizador())->post('/rifas', dadosFormulario());
+
+    $rifa = Rifa::sole();
+    expect($rifa->imagem)->toStartWith('rifas/')->and($rifa->imagem)->not->toContain('capa');
+    Storage::disk('public')->assertExists($rifa->imagem);
+});
+
+it('rejeita imagem inválida ou acima de 2 MB', function (UploadedFile $arquivo) {
+    $this->actingAs(Fabrica::organizador())
+        ->post('/rifas', dadosRifa(['imagem' => $arquivo]))
+        ->assertSessionHasErrors('imagem');
+
+    expect(Rifa::count())->toBe(0);
+})->with([
+    'pdf' => fn () => UploadedFile::fake()->create('doc.pdf', 10, 'application/pdf'),
+    'grande' => fn () => UploadedFile::fake()->image('g.jpg')->size(3000),
+]);
+
+it('mostra o formulário só para organizador', function () {
+    $this->actingAs(Fabrica::organizador())->get('/rifas/criar')->assertOk();
+    $this->actingAs(Fabrica::comprador())->get('/rifas/criar')->assertForbidden();
+});

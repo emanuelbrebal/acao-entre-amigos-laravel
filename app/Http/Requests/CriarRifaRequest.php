@@ -5,7 +5,7 @@ namespace App\Http\Requests;
 use App\Models\Rifa;
 use Illuminate\Foundation\Http\FormRequest;
 
-class CreateRaffleRequest extends FormRequest
+class CriarRifaRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -24,13 +24,13 @@ class CreateRaffleRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'titulo_rifa' => 'required|string',
+            'titulo_rifa' => 'required|string|max:120',
             'qtd_num' => 'required|integer|min:1|max:1000',
-            'preco_numeros' => 'required|numeric|max:1000000',
-            'premiacao' => 'required|string',
+            'preco_numeros' => 'required|numeric|min:0.01|max:1000000',
+            'premiacao' => 'required|string|max:255',
             'data_sorteio' => 'required|date|after:today',
             'hora_sorteio' => 'required|date_format:H:i',
-            'imagem' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'imagem' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
         ];
     }
 
@@ -47,7 +47,7 @@ class CreateRaffleRequest extends FormRequest
 
             'preco_numeros.required' => 'O preço dos números é obrigatório.',
             'preco_numeros.numeric' => 'O preço dos números deve ser numérico.',
-            'preco_numeros.min' => 'O preço dos números deve ser no mínimo 1.',
+            'preco_numeros.min' => 'O preço dos números deve ser no mínimo R$ 0,01.',
             'preco_numeros.max' => 'O preço dos números deve ser no máximo 1.000.000.',
 
             'premiacao.required' => 'A premiação é obrigatória.',
@@ -62,7 +62,7 @@ class CreateRaffleRequest extends FormRequest
 
             'imagem.required' => 'A imagem é obrigatória.',
             'imagem.image' => 'A imagem deve ser um arquivo de imagem.',
-            'imagem.mimes' => 'A imagem deve ser dos tipos jpeg, png, jpg ou gif.',
+            'imagem.mimes' => 'A imagem deve ser dos tipos jpeg, png, jpg ou webp.',
             'imagem.max' => 'A imagem não pode ter mais de 2MB.',
 
         ];

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
 class Rifa extends Model
 {
@@ -38,5 +39,20 @@ class Rifa extends Model
     public function organizador()
     {
         return $this->belongsTo(User::class, 'organizador_id');
+    }
+
+    /**
+     * URL pública da imagem. Uploads novos ficam no disk `public` (caminho com "/");
+     * os arquivos antigos do seed vivem em public/img/raffles.
+     */
+    public function imagemUrl(): ?string
+    {
+        if (! $this->imagem) {
+            return null;
+        }
+
+        return str_contains($this->imagem, '/')
+            ? Storage::disk('public')->url($this->imagem)
+            : "/img/raffles/{$this->imagem}";
     }
 }

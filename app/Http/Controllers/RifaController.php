@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Actions\ComprarNumeros;
 use App\Actions\CriarRifa;
-use App\Http\Requests\CreateRaffleRequest;
+use App\Http\Requests\CriarRifaRequest;
 use App\Models\Rifa;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -29,7 +29,7 @@ class RifaController extends Controller
                 'titulo' => $rifa->titulo_rifa,
                 'preco' => (float) $rifa->preco_numeros,
                 'data_sorteio' => $rifa->data_sorteio?->toDateString(),
-                'imagem' => $rifa->imagem ? "/img/raffles/{$rifa->imagem}" : null,
+                'imagem' => $rifa->imagemUrl(),
                 'total' => $rifa->qtd_num,
                 'livres' => $rifa->livres,
             ]);
@@ -62,7 +62,7 @@ class RifaController extends Controller
                 'preco' => (float) $rifa->preco_numeros,
                 'data_sorteio' => $rifa->data_sorteio?->toDateString(),
                 'hora_sorteio' => $rifa->hora_sorteio ? substr($rifa->hora_sorteio, 0, 5) : null,
-                'imagem' => $rifa->imagem ? "/img/raffles/{$rifa->imagem}" : null,
+                'imagem' => $rifa->imagemUrl(),
                 'total' => $rifa->qtd_num,
                 'ativado' => $rifa->ativado,
                 // Só o nome: nenhum dado de contato do organizador.
@@ -74,24 +74,49 @@ class RifaController extends Controller
         ]);
     }
 
-    public function store(CreateRaffleRequest $request, CriarRifa $criarRifa): RedirectResponse
+    public function create(): Response
     {
-        try {
-            $validated = $request->validated();
+        Gate::authorize('create', Rifa::class);
 
-            if ($request->hasFile('imagem') && $request->file('imagem')->isValid()) {
-                $requestImage = $request->file('imagem');
-                $imageName = md5($requestImage->getClientOriginalName()).'-'.strtotime('now').'.'.$requestImage->extension();
-                $requestImage->move(public_path('img/raffles'), $imageName);
-                $validated['imagem'] = $imageName;
-            }
+        return Inertia::render('rifas/create', ['max_numeros' => 1000]);
+    }
 
-            $criarRifa->execute($request->user()->id, $validated);
+    public function store(CriarRifaRequest $request, CriarRifa $criarRifa): RedirectResponse
+    {
+        $dados = $request->validated();
 
-            return redirect()->route('rifas.index')->with('success', 'Rifa criada com sucesso!');
-        } catch (\Exception $e) {
-            return redirect()->back()->with('error', 'Falha ao criar rifa.');
-        }
+        // Nome gerado pelo Laravel (hash), no disk `public` (requer `php artisan storage:link`).
+        $dados['imagem'] = $request->file('imagem')->store('rifas', 'public');
+
+        $criarRifa->execute($request->user()->id, $dados);
+
+        return redirect()->route('rifas.minhas')->with('success', 'Rifa criada com sucesso!');
+    }
+
+    public function minhas(Request $request): Response
+    {
+        Gate::authorize('create', Rifa::class); // só organizador
+
+        $rifas = Rifa::query()
+            ->where('organizador_id', $request->user()->id)
+            ->withCount(['numeros as vendidos' => fn ($q) => $q->where('comprado', true)])
+            ->orderByDesc('id')
+            ->get()
+            ->map(fn (Rifa $rifa) => [
+                'id' => $rifa->id,
+                'titulo' => $rifa->titulo_rifa,
+                'ativa' => $rifa->ativado,
+                'preco' => (float) $rifa->preco_numeros,
+                'total' => $rifa->qtd_num,
+                'vendidos' => $rifa->vendidos,
+                // Arrecadado fictício: vendidos x preço, só das rifas deste organizador.
+                'arrecadado' => round($rifa->vendidos * (float) $rifa->preco_numeros, 2),
+            ]);
+
+        return Inertia::render('rifas/minhas', [
+            'rifas' => $rifas,
+            'total_arrecadado' => round($rifas->sum('arrecadado'), 2),
+        ]);
     }
 
     public function ativar(Rifa $rifa): RedirectResponse
