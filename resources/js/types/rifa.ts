@@ -41,3 +41,13 @@ export interface RifaDetalhe {
     ativado: boolean;
     organizador: string;
 }
+
+export interface CotasDaRifa {
+    rifa_id: number;
+    titulo: string;
+    ativa: boolean;
+    data_sorteio: string | null;
+    total: number;
+    numeros: number[];
+    chance: number;
+}
