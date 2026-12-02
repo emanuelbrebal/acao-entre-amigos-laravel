@@ -13,5 +13,5 @@ createInertiaApp({
     setup({ el, App, props }) {
         createRoot(el).render(<App {...props} />);
     },
-    progress: { color: '#4f46e5' },
+    progress: { color: '#1840FF' },
 });
