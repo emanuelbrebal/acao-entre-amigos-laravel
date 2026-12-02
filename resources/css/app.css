@@ -245,6 +245,49 @@ body {
     }
 }
 
+/*
+ * Fundos da landing, tirados do mundo da rifa de papel:
+ * - bilhete: trama de segurança (guilhoché) como nos bilhetes de loteria, com borda picotada embaixo;
+ * - caderno: a folha pautada onde a rifa de papel anota um nome em cada número;
+ * - microimpressão: números miúdos em série, como no verso de um talão.
+ */
+.fundo-bilhete {
+    background-color: #e4f3ea;
+    background-image: url('/img/guilhoche.svg');
+    background-size: 240px 120px;
+    --dente: 9px;
+    -webkit-mask: radial-gradient(circle var(--dente) at 50% 100%, #0000 97%, #000) bottom /
+        calc(var(--dente) * 2.6) 100% repeat-x;
+    mask: radial-gradient(circle var(--dente) at 50% 100%, #0000 97%, #000) bottom /
+        calc(var(--dente) * 2.6) 100% repeat-x;
+}
+
+.fundo-caderno {
+    background-color: var(--color-branco);
+    background-image:
+        linear-gradient(
+            to right,
+            transparent 2.75rem,
+            rgb(165 51 51 / 0.35) 2.75rem,
+            rgb(165 51 51 / 0.35) calc(2.75rem + 2px),
+            transparent calc(2.75rem + 2px)
+        ),
+        linear-gradient(
+            to bottom,
+            transparent 31px,
+            rgb(54 104 212 / 0.16) 31px,
+            rgb(54 104 212 / 0.16) 32px
+        );
+    background-size:
+        100% 100%,
+        100% 32px;
+}
+
+.fundo-microimpressao {
+    background-image: url('/img/microimpressao.svg');
+    background-size: 312px 112px;
+}
+
 /* Carimbo do bilhete da landing: único momento animado da página. */
 .carimbo {
     animation: carimbar 220ms var(--ease-pop) both;

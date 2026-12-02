@@ -15,7 +15,7 @@ export default function PorDentro() {
         <section
             id="por-dentro"
             aria-labelledby="titulo-por-dentro"
-            className="superficie-escura scroll-mt-28 bg-grafite text-papel"
+            className="superficie-escura fundo-microimpressao scroll-mt-28 bg-grafite text-papel"
         >
             <div className="mx-auto grid w-full max-w-6xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:items-center lg:py-28">
                 <div className="flex flex-col items-start gap-5">

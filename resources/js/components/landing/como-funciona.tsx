@@ -1,19 +1,22 @@
 const passos = [
     {
-        titulo: 'A instituição cria a rifa',
-        texto: 'Define o prêmio, o preço e quantos números a rifa terá, de 1 a 1.000.',
+        titulo: 'A instituição abre a rifa',
+        texto: 'Escolhe o prêmio, o preço de cada número e a data do sorteio.',
     },
     {
-        titulo: 'Os amigos escolhem os números',
-        texto: 'Cada pessoa vê a grade e separa até 20 números por compra.',
+        titulo: 'Você crava seus números',
+        texto: 'Toca nos números em que aposta, até 20 por compra. Cada número tem um dono só.',
     },
     {
-        titulo: 'A compra crava os números',
-        texto: 'Os números ficam reservados na hora. Na demonstração, ninguém paga nada.',
+        titulo: 'Sai o sorteio',
+        texto: 'Se o número sorteado for seu, você cravou certo. Aqui é demonstração: ninguém paga e ninguém leva prêmio.',
     },
 ];
 
-/** Três canhotos de um mesmo talão, separados por picote. */
+/**
+ * A folha pautada da rifa de papel: número na margem, anotação na linha.
+ * O texto usa entrelinha de 32px para assentar sobre as pautas do fundo.
+ */
 export default function ComoFunciona() {
     return (
         <section
@@ -21,33 +24,30 @@ export default function ComoFunciona() {
             aria-labelledby="titulo-como-funciona"
             className="mx-auto w-full max-w-6xl scroll-mt-28 px-5 py-20 sm:px-8"
         >
-            <h2
-                id="titulo-como-funciona"
-                className="font-display-wide mb-8 text-4xl text-grafite sm:text-5xl"
-            >
-                Como funciona
-            </h2>
-            <ol className="grid overflow-hidden rounded-ticket border-2 border-grafite bg-branco shadow-dura md:grid-cols-3">
-                {passos.map((p, i) => (
-                    <li
-                        key={p.titulo}
-                        className="flex gap-5 border-grafite/40 p-6 not-last:border-b-2 not-last:border-dashed md:flex-col md:gap-8 md:p-8 md:not-last:border-r-2 md:not-last:border-b-0"
-                    >
-                        <span
-                            aria-hidden="true"
-                            className="numero-display text-6xl leading-none text-grafite md:text-7xl"
-                        >
-                            {i + 1}
-                        </span>
-                        <div>
-                            <h3 className="font-display-wide text-2xl leading-tight text-grafite">
+            <div className="fundo-caderno mx-auto max-w-3xl rounded-[4px] border-2 border-grafite pt-8 pr-6 pb-8 pl-14 shadow-dura sm:pr-10">
+                <h2
+                    id="titulo-como-funciona"
+                    className="font-display-wide text-4xl leading-[64px] text-grafite"
+                >
+                    Como funciona
+                </h2>
+                <ol>
+                    {passos.map((p, i) => (
+                        <li key={p.titulo} className="relative pt-8">
+                            <span
+                                aria-hidden="true"
+                                className="numero-display absolute top-8 -left-11 w-8 text-right text-3xl leading-8 text-erro"
+                            >
+                                {i + 1}
+                            </span>
+                            <h3 className="font-display-wide text-2xl leading-8 text-grafite">
                                 {p.titulo}
                             </h3>
-                            <p className="mt-2 leading-relaxed text-tinta-suave">{p.texto}</p>
-                        </div>
-                    </li>
-                ))}
-            </ol>
+                            <p className="text-lg leading-8 text-tinta-suave">{p.texto}</p>
+                        </li>
+                    ))}
+                </ol>
+            </div>
         </section>
     );
 }
