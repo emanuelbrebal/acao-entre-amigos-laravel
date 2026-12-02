@@ -14,7 +14,7 @@ type EstadoVisual = EstadoNumero | 'selecionado';
 /**
  * Estados não dependem só de cor:
  * livre = branco com sombra dura · selecionado = azul "apertado" (sem sombra) + borda grossa
- * vendido = grafite, riscado + ✕ · meu = lima + ✓ (texto grafite).
+ * vendido = grafite, riscado + ✕ · meu = laranja + ✓ (texto grafite).
  */
 const ESTILOS: Record<EstadoVisual, string> = {
     livre: 'tile cursor-pointer border-grafite bg-branco text-grafite hover:bg-papel',
@@ -22,7 +22,7 @@ const ESTILOS: Record<EstadoVisual, string> = {
         'tile cursor-pointer border-grafite bg-azul text-branco ring-2 ring-azul ring-offset-2 ring-offset-papel',
     vendido:
         'cursor-not-allowed border-grafite bg-grafite text-landing-muted line-through decoration-2',
-    meu: 'cursor-not-allowed border-grafite bg-accent text-grafite',
+    meu: 'cursor-not-allowed border-grafite bg-meu text-grafite',
 };
 
 function Marca({ estado }: { estado: EstadoVisual }) {

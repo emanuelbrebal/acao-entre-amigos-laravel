@@ -47,7 +47,7 @@ export default function Login({ papel }: { papel?: string | null }) {
                 <button
                     type="submit"
                     disabled={form.processing}
-                    className="botao-duro min-h-11 rounded-pill border-2 border-grafite bg-accent px-6 font-semibold text-grafite hover:bg-[#d4ff5c] disabled:opacity-60"
+                    className="botao-duro min-h-11 rounded-pill border-2 border-grafite bg-accent px-6 font-semibold text-grafite hover:bg-accent-hover disabled:opacity-60"
                 >
                     Entrar
                 </button>

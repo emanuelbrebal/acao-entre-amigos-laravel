@@ -67,7 +67,7 @@ export default function RifaShow({ rifa, numeros, limite, pode_comprar }: ShowPr
     const qtd = selecionados.size;
 
     const barra = (
-        <div className="superficie-escura fixed inset-x-0 bottom-0 z-20 border-t-2 border-grafite bg-grafite text-papel shadow-[0_-2px_0_rgb(17_19_21)]">
+        <div className="superficie-escura fixed inset-x-0 bottom-0 z-20 border-t-2 border-grafite bg-grafite text-papel shadow-[0_-2px_0_var(--color-grafite)]">
             <div
                 className="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-3 sm:px-6"
                 style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}

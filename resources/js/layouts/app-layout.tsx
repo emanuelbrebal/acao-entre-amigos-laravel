@@ -32,7 +32,7 @@ export default function AppLayout({ children, rodapeFixo, largura = 'larga' }: A
             </a>
             <div className="superficie-escura bg-grafite pb-14 sm:pb-16">
                 <Nav user={auth.user} />
-                <p className="flex items-center justify-center gap-2 px-4 pt-24 text-center text-xs font-medium text-musgo sm:text-sm">
+                <p className="flex items-center justify-center gap-2 px-4 pt-24 text-center text-xs font-medium text-nevoa sm:text-sm">
                     <FlaskConical aria-hidden="true" className="size-4 shrink-0" />
                     Demonstração · nenhum pagamento é real
                 </p>

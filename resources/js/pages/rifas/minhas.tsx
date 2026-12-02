@@ -49,7 +49,7 @@ export default function MinhasRifas({
                 <p className="numero-display text-3xl text-accent">
                     {formatarMoeda(total_arrecadado)}
                 </p>
-                <p className="w-full text-xs text-musgo">
+                <p className="w-full text-xs text-nevoa">
                     Demonstração: o arrecadado é fictício (vendidos × preço).
                 </p>
             </div>

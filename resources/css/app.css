@@ -7,8 +7,9 @@
 
 /*
  * Identidade visual: única fonte de tokens do app (landing + telas internas).
- * Regra: lima e musgo são preenchimento ou texto sobre grafite — nunca texto sobre fundo claro.
- * Contrastes: grafite/lima 15,7:1 · branco/azul 6,5:1 · azul/papel 5,9:1 · musgo/grafite 9,4:1.
+ * Regra: verde e laranja são preenchimento (com texto grafite) ou texto sobre grafite — nunca texto sobre fundo claro.
+ * Contrastes: grafite/verde 7,4:1 · grafite/verde-escuro 5,7:1 · grafite/laranja 7,1:1 · branco/azul 5,2:1
+ * · azul-escuro/papel 6,6:1 · tinta-suave/papel 5,0:1 · névoa/grafite 8,6:1.
  */
 @theme {
     --font-sans:
@@ -16,26 +17,31 @@
         'Apple Color Emoji', 'Segoe UI Emoji';
     --font-display: 'Archivo Variable', 'Archivo', ui-sans-serif, system-ui, sans-serif;
 
-    --color-grafite: #111315;
-    --color-grafite-2: #1b1e21;
-    --color-papel: #f4f4f4;
+    /* Paleta original do app (Blade/Bootstrap, public/css/layouts/color.css) */
+    --color-grafite: #212121;
+    --color-grafite-2: #2b2b2b;
+    --color-papel: #f3f1f1;
     --color-branco: #ffffff;
-    --color-lima: #c7ff2f;
-    --color-azul: #1840ff;
-    --color-azul-escuro: #0f2bc2;
-    --color-musgo: #a8bfa1;
-    --color-tinta: #111315;
-    --color-tinta-suave: #4a4f55;
-    --color-linha: #c9cccf;
-    --color-erro: #b3261e;
-    --color-erro-fundo: #fdecea;
-    --color-sucesso-fundo: #eef7d6;
+    --color-verde: #1dc886;
+    --color-verde-escuro: #0faf72;
+    --color-azul: #3668d4;
+    --color-azul-escuro: #155bac;
+    --color-laranja: #ff9046;
+    --color-nevoa: #bdbdbd;
+    --color-tinta: #212121;
+    --color-tinta-suave: #686868;
+    --color-linha: #bdbdbd;
+    --color-erro: #a53333;
+    --color-erro-fundo: #fbecec;
+    --color-sucesso-fundo: #e3f7ee;
 
-    /* Aliases usados pela landing e pelos botões */
-    --color-accent: var(--color-lima);
+    /* Papéis */
+    --color-accent: var(--color-verde);
+    --color-accent-hover: var(--color-verde-escuro);
+    --color-meu: var(--color-laranja);
     --color-landing-bg: var(--color-grafite);
     --color-landing-fg: var(--color-papel);
-    --color-landing-muted: #a3a7ad;
+    --color-landing-muted: var(--color-nevoa);
 
     --radius-ticket: 14px;
     --radius-tile: 10px;
@@ -64,7 +70,7 @@ body {
     font-family: var(--font-sans);
 }
 
-/* Foco visível padrão: azul sobre claro; lima em superfícies escuras. */
+/* Foco visível padrão: azul sobre claro; verde em superfícies escuras. */
 :focus-visible {
     outline: 3px solid var(--color-azul);
     outline-offset: 2px;
@@ -72,7 +78,7 @@ body {
 
 .superficie-escura :focus-visible,
 .landing :focus-visible {
-    outline-color: var(--color-lima);
+    outline-color: var(--color-accent);
     outline-offset: 3px;
 }
 
@@ -106,7 +112,7 @@ body {
 
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
     .nav-glass {
-        background-color: rgb(17 19 21 / 0.72);
+        background-color: rgb(33 33 33 / 0.72);
         -webkit-backdrop-filter: blur(14px);
         backdrop-filter: blur(14px);
     }
@@ -117,7 +123,7 @@ body {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background-image: radial-gradient(rgb(199 255 47 / 0.28) 1.5px, transparent 1.5px);
+    background-image: radial-gradient(rgb(29 200 134 / 0.3) 1.5px, transparent 1.5px);
     background-size: 28px 28px;
     mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
     -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);

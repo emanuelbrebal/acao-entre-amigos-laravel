@@ -7,8 +7,8 @@ const base =
     'inline-flex min-h-11 items-center justify-center gap-2 rounded-full border-2 px-6 py-3 text-base font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50';
 
 const variantes: Record<Variante, string> = {
-    // Lima sempre como preenchimento, texto grafite (contraste 15,7:1).
-    primary: 'botao-duro border-grafite bg-accent text-grafite hover:bg-[#d4ff5c]',
+    // Verde sempre como preenchimento, texto grafite (contraste 7,4:1).
+    primary: 'botao-duro border-grafite bg-accent text-grafite hover:bg-accent-hover',
     // Para superfícies escuras (landing, barra fixa).
     ghost: 'border-landing-fg/30 bg-transparent text-landing-fg hover:border-accent hover:text-accent',
     // Para superfícies claras.

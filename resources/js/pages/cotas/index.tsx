@@ -49,7 +49,7 @@ function Grupo({ titulo, itens }: { titulo: string; itens: CotasDaRifa[] }) {
                                         {c.numeros.map((n) => (
                                             <li
                                                 key={n}
-                                                className="numero-display relative inline-flex h-10 min-w-12 items-center justify-center rounded-tile border-2 border-grafite bg-accent pr-4 pl-3 text-lg text-grafite"
+                                                className="numero-display relative inline-flex h-10 min-w-12 items-center justify-center rounded-tile border-2 border-grafite bg-meu pr-4 pl-3 text-lg text-grafite"
                                             >
                                                 <Check
                                                     className="absolute top-0.5 right-0.5 size-3"
@@ -85,7 +85,7 @@ export default function MinhasCotas({
             {vazio && (
                 <EstadoVazio
                     titulo="Você ainda não comprou números"
-                    instrucao="Escolha uma rifa, toque nos números que quiser e confirme. Eles aparecem aqui em lima."
+                    instrucao="Escolha uma rifa, toque nos números que quiser e confirme. Eles aparecem aqui em laranja."
                     acao={<ButtonLink href="/rifas">Ver rifas</ButtonLink>}
                 />
             )}
