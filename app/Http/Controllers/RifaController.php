@@ -7,7 +7,6 @@ use App\Actions\CriarRifa;
 use App\Exceptions\Compra\CompraException;
 use App\Http\Requests\ComprarNumerosRequest;
 use App\Http\Requests\CreateRaffleRequest;
-use App\Models\Numero;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -61,39 +60,5 @@ class RifaController extends Controller
         }
 
         return redirect()->back()->with('success', 'Compra realizada com sucesso!');
-    }
-
-    public function boughtRaffleNumbers()
-    {
-        $usuarioLogado = Auth::guard('usuarios')->user()->id;
-
-        $numerosComprados = Numero::where('comprador', $usuarioLogado)
-            ->with('rifa')
-            ->orderBy('descricao', 'asc')
-            ->get()
-            ->groupBy('id_rifa');
-
-        $qtsComprei = [];
-        $chancesVitoria = [];
-
-        $rifasAtivadas = [];
-        $rifasDesativadas = [];
-
-        foreach ($numerosComprados as $idRifa => $numeros) {
-            $rifa = $numeros->first()->rifa;
-            $totalNumeros = $rifa->qtd_num;
-            $qtdComprada = $numeros->count();
-            $chance = $totalNumeros ? ($qtdComprada / $totalNumeros) * 100 : 0;
-            $chancesVitoria[$idRifa] = round($chance, 2);
-            $qtsComprei[$idRifa] = $qtdComprada;
-
-            if ($rifa->ativado) {
-                $rifasAtivadas[$idRifa] = $numeros;
-            } else {
-                $rifasDesativadas[$idRifa] = $numeros;
-            }
-        }
-
-        return view('users.boughtRaffleNumbers', compact('rifasAtivadas', 'rifasDesativadas', 'chancesVitoria', 'qtsComprei'));
     }
 }
