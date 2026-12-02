@@ -7,7 +7,6 @@ use App\Http\Requests\UpdateRaffleRequest;
 use App\Models\Instituicao;
 use App\Models\Numero;
 use App\Models\Rifa;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
@@ -43,26 +42,27 @@ class InstituicaoController extends Controller
 
     public function updateMyRaffles($id)
     {
-        $rifa = Rifa::where("id", $id)->first();
+        $rifa = Rifa::where('id', $id)->first();
+
         return view('institutions.updateRaffle', compact('rifa'));
     }
 
     public function editarRifa(UpdateRaffleRequest $request, $id)
     {
         $rifa = Rifa::findOrFail($id);
-        try{
+        try {
             $validated = $request->validated();
             if ($request->hasFile('imagem') && $request->file('imagem')->isValid()) {
 
-                if ($rifa->imagem && file_exists(public_path('img/raffles/' . $rifa->imagem))) {
-                    unlink(public_path('img/raffles/' . $rifa->imagem));
+                if ($rifa->imagem && file_exists(public_path('img/raffles/'.$rifa->imagem))) {
+                    unlink(public_path('img/raffles/'.$rifa->imagem));
                 }
 
                 $requestImage = $request->file('imagem');
 
                 $extension = $requestImage->extension();
 
-                $imageName = md5($requestImage->getClientOriginalName()) . '-' . strtotime("now") . "." . $extension;
+                $imageName = md5($requestImage->getClientOriginalName()).'-'.strtotime('now').'.'.$extension;
 
                 $requestImage->move(public_path('img/raffles'), $imageName);
 
@@ -72,7 +72,7 @@ class InstituicaoController extends Controller
             $rifa->update($validated);
 
             return redirect()->route('listMyRaffles')->with('success', 'Rifa editada com sucesso!');
-        } catch(\Exception $e){
+        } catch (\Exception $e) {
             return redirect()->route('listMyRaffles')->with('error', 'Falha ao editar a rifa.');
 
         }
@@ -102,34 +102,36 @@ class InstituicaoController extends Controller
     public function listarInstituicao()
     {
         $instituicao = Auth::guard('instituicao')->user();
+
         return view('institutions.updateInstitution', compact('instituicao'));
     }
 
     public function updateInstituicao(UpdateInstitutionRequest $request)
-{
-    $instituicao = Instituicao::find($request->id);
+    {
+        $instituicao = Instituicao::find($request->id);
 
-    if (!$instituicao) {
-        return redirect()->back()->with('error', 'Instituição não encontrada.');
+        if (! $instituicao) {
+            return redirect()->back()->with('error', 'Instituição não encontrada.');
+        }
+
+        DB::beginTransaction();
+
+        try {
+            $dados = array_filter($request->validated(), function ($value) {
+                return $value !== null;
+            });
+
+            $instituicao->update($dados);
+            DB::commit();
+
+            return redirect()->back()->with('success', 'Instituição atualizada com sucesso');
+        } catch (\Exception $e) {
+            DB::rollBack();
+
+            return redirect()->back()->with([
+                'error' => 'Erro ao atualizar instituição',
+                'details' => $e->getMessage(),
+            ]);
+        }
     }
-
-    DB::beginTransaction();
-
-    try {
-        $dados = array_filter($request->validated(), function($value) {
-            return $value !== null;
-        });
-        
-        $instituicao->update($dados);
-        DB::commit();
-
-        return redirect()->back()->with('success', 'Instituição atualizada com sucesso');
-    } catch (\Exception $e) {
-        DB::rollBack();
-        return redirect()->back()->with([
-            'error' => 'Erro ao atualizar instituição',
-            'details' => $e->getMessage()
-        ]);
-    }
-}
 }

@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Models\Rifa;
 use Carbon\Carbon;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class RifaSeeder extends Seeder

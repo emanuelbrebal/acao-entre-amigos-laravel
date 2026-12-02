@@ -10,12 +10,13 @@ class User extends Model
     use HasFactory;
 
     protected $table = 'users';
+
     protected $fillable = [
         'name',
         'email',
         'cpf',
         'password',
         'celular',
-        'endereco'
+        'endereco',
     ];
 }

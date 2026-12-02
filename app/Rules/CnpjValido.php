@@ -24,7 +24,7 @@ class CnpjValido implements ValidationRule
         $firstDigit = $this->calculateDigit($cnpj, $weights1);
         $secondDigit = $this->calculateDigit($cnpj, $weights2);
 
-        return ($firstDigit != $cnpj[12] || $secondDigit != $cnpj[13]);
+        return $firstDigit != $cnpj[12] || $secondDigit != $cnpj[13];
     }
 
     private function calculateDigit($cnpj, $weights): int
@@ -34,6 +34,7 @@ class CnpjValido implements ValidationRule
             $sum += $cnpj[$i] * $weights[$i];
         }
         $remainder = $sum % 11;
+
         return ($remainder < 2) ? 0 : 11 - $remainder;
     }
 }

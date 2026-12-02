@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Numero extends Model
 {
     protected $table = 'numero';
+
     protected $fillable = [
         'descricao',
         'comprado',
