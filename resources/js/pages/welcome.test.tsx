@@ -29,7 +29,7 @@ describe('landing', () => {
         instituicao.forEach((a) => expect(a).toHaveAttribute('href', '/login?papel=organizador'));
         comprador.forEach((a) => expect(a).toHaveAttribute('href', '/login?papel=comprador'));
 
-        expect(screen.getByText('Demonstração · dados fictícios')).toBeInTheDocument();
+        expect(screen.getByText(/Demonstração com dados fictícios/)).toBeInTheDocument();
         expect(screen.getByText(/Nenhum pagamento é real/)).toBeInTheDocument();
         expect(screen.getByText(/Não é uma rifa real/)).toBeInTheDocument();
         expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
@@ -46,7 +46,7 @@ describe('landing', () => {
         await user.tab();
         expect(screen.getByRole('link', { name: 'Pular para o conteúdo' })).toHaveFocus();
         await user.tab();
-        expect(screen.getByRole('link', { name: 'Ação entre Amigos' })).toHaveFocus();
+        expect(screen.getByRole('link', { name: 'Cravei!' })).toHaveFocus();
         await user.tab();
         await user.tab();
         await user.tab();

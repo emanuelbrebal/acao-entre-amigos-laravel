@@ -5,14 +5,14 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
         @php
-            $titulo = 'Ação entre Amigos: rifas digitais com compra segura';
+            $titulo = 'Cravei! · ação entre amigos digital, com compra segura';
             $descricao = 'Projeto de portfólio: rifa digital em que cada número só pode ser vendido uma vez, mesmo com compras simultâneas. Demonstração com dados fictícios.';
         @endphp
 
-        <title inertia>{{ config('app.name', 'Ação entre Amigos') }}</title>
+        <title inertia>{{ config('app.name', 'Cravei!') }}</title>
         <meta name="description" content="{{ $descricao }}">
         <link rel="canonical" href="{{ url('/') }}">
-        <meta name="theme-color" content="#111315">
+        <meta name="theme-color" content="#212121">
 
         <meta property="og:type" content="website">
         <meta property="og:locale" content="pt_BR">

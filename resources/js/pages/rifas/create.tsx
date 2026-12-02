@@ -2,6 +2,8 @@ import { Head, Link, useForm } from '@inertiajs/react';
 import type { FormEvent } from 'react';
 
 import Field from '@/components/field';
+import Ticket from '@/components/ui/ticket';
+import AppLayout, { TituloPagina } from '@/layouts/app-layout';
 
 export default function CriarRifa({ max_numeros }: { max_numeros: number }) {
     const form = useForm<{
@@ -28,14 +30,25 @@ export default function CriarRifa({ max_numeros }: { max_numeros: number }) {
     };
 
     return (
-        <>
+        <AppLayout largura="estreita">
             <Head title="Criar rifa" />
-            <main className="mx-auto max-w-lg px-6 py-10">
-                <Link href="/minhas-rifas" className="text-sm text-indigo-700 underline">
-                    Minhas rifas
-                </Link>
-                <h1 className="mt-2 text-2xl font-bold">Criar rifa</h1>
-                <form onSubmit={enviar} className="mt-6 flex flex-col gap-4" noValidate>
+            <TituloPagina
+                acao={
+                    <Link
+                        href="/minhas-rifas"
+                        className="botao-duro inline-flex min-h-11 items-center rounded-pill border-2 border-grafite bg-branco px-4 text-sm font-semibold text-grafite"
+                    >
+                        Minhas rifas
+                    </Link>
+                }
+            >
+                Criar rifa
+            </TituloPagina>
+            <Ticket
+                as="div"
+                canhoto={<p className="text-sm font-semibold text-grafite">Novo bilhete</p>}
+            >
+                <form onSubmit={enviar} className="flex flex-col gap-4 p-5" noValidate>
                     <Field
                         label="Título"
                         name="titulo_rifa"
@@ -104,12 +117,12 @@ export default function CriarRifa({ max_numeros }: { max_numeros: number }) {
                     <button
                         type="submit"
                         disabled={form.processing}
-                        className="rounded-md bg-indigo-700 px-4 py-2 font-medium text-white disabled:opacity-60"
+                        className="botao-duro min-h-11 rounded-pill border-2 border-grafite bg-accent px-6 font-semibold text-grafite hover:bg-accent-hover disabled:opacity-60"
                     >
                         Criar rifa
                     </button>
                 </form>
-            </main>
-        </>
+            </Ticket>
+        </AppLayout>
     );
 }

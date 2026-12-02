@@ -47,16 +47,16 @@ export default function Login({ papel }: { papel?: string | null }) {
                 <button
                     type="submit"
                     disabled={form.processing}
-                    className="rounded-md bg-indigo-700 px-4 py-2 font-medium text-white disabled:opacity-60"
+                    className="botao-duro min-h-11 rounded-pill border-2 border-grafite bg-accent px-6 font-semibold text-grafite hover:bg-accent-hover disabled:opacity-60"
                 >
                     Entrar
                 </button>
             </form>
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-tinta-suave">
                 Ainda não tem conta?{' '}
                 <Link
                     href={papel ? `/registro?papel=${encodeURIComponent(papel)}` : '/registro'}
-                    className="font-medium text-indigo-700 underline"
+                    className="font-medium text-azul underline"
                 >
                     Cadastre-se
                 </Link>

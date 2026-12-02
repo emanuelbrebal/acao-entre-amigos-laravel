@@ -5,37 +5,89 @@
 @source '../views';
 @source '../js';
 
-:root {
-    --bg: #111315;
-    --fg: #f4f4f4;
-    --muted: #a3a7ad;
-    --accent: #fdbe9a;
-    --radius: 999px;
-    --border: 2px;
-}
-
+/*
+ * Identidade visual: única fonte de tokens do app (landing + telas internas).
+ * Regra: verde e laranja são preenchimento (com texto grafite) ou texto sobre grafite — nunca texto sobre fundo claro.
+ * Contrastes: grafite/verde 7,4:1 · grafite/verde-escuro 5,7:1 · grafite/laranja 7,1:1 · branco/azul 5,2:1
+ * · azul-escuro/papel 6,6:1 · tinta-suave/papel 5,0:1 · névoa/grafite 8,6:1.
+ */
 @theme {
     --font-sans:
         'Instrument Sans Variable', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
         'Apple Color Emoji', 'Segoe UI Emoji';
     --font-display: 'Archivo Variable', 'Archivo', ui-sans-serif, system-ui, sans-serif;
-    --color-landing-bg: var(--bg);
-    --color-landing-fg: var(--fg);
-    --color-landing-muted: var(--muted);
-    --color-accent: var(--accent);
+
+    /* Paleta original do app (Blade/Bootstrap, public/css/layouts/color.css) */
+    --color-grafite: #212121;
+    --color-grafite-2: #2b2b2b;
+    --color-papel: #f3f1f1;
+    --color-branco: #ffffff;
+    --color-verde: #1dc886;
+    --color-verde-escuro: #0faf72;
+    --color-azul: #3668d4;
+    --color-azul-escuro: #155bac;
+    --color-laranja: #ff9046;
+    --color-nevoa: #bdbdbd;
+    --color-tinta: #212121;
+    --color-tinta-suave: #686868;
+    --color-linha: #bdbdbd;
+    --color-erro: #a53333;
+    --color-erro-fundo: #fbecec;
+    --color-sucesso-fundo: #e3f7ee;
+
+    /* Papéis */
+    --color-accent: var(--color-verde);
+    --color-accent-hover: var(--color-verde-escuro);
+    --color-meu: var(--color-laranja);
+    --color-landing-bg: var(--color-grafite);
+    --color-landing-fg: var(--color-papel);
+    --color-landing-muted: var(--color-nevoa);
+
+    --radius-ticket: 14px;
+    --radius-tile: 10px;
+    --radius-pill: 999px;
+
+    --shadow-dura: 4px 4px 0 0 var(--color-grafite);
+    --shadow-dura-sm: 2px 2px 0 0 var(--color-grafite);
+    --shadow-dura-azul: 3px 3px 0 0 var(--color-grafite);
+
+    --ease-pop: cubic-bezier(0.2, 0.9, 0.3, 1.3);
 }
 
-/* Tema escuro da landing: restrito a .landing para não afetar as demais páginas. */
+:root {
+    --borda: 2px;
+    /* raio das meias-luas do picote */
+    --picote: 10px;
+}
+
+html {
+    background-color: var(--color-papel);
+    color: var(--color-tinta);
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: var(--font-sans);
+}
+
+/* Foco visível padrão: azul sobre claro; verde em superfícies escuras. */
+:focus-visible {
+    outline: 3px solid var(--color-azul);
+    outline-offset: 2px;
+}
+
+.superficie-escura :focus-visible,
+.landing :focus-visible {
+    outline-color: var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* Tema escuro da landing. */
 .landing {
-    background-color: var(--bg);
-    color: var(--fg);
+    background-color: var(--color-grafite);
+    color: var(--color-papel);
     min-height: 100vh;
     overflow-x: clip;
-}
-
-.landing :focus-visible {
-    outline: var(--border) solid var(--accent);
-    outline-offset: 3px;
 }
 
 .font-display-wide {
@@ -45,26 +97,33 @@
     letter-spacing: -0.01em;
 }
 
+.numero-display {
+    font-family: var(--font-display);
+    font-stretch: 78%;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
 /* Barra de navegação de vidro, com fundo sólido de fallback. */
 .nav-glass {
-    background-color: #1a1d20;
-    border: var(--border) solid rgb(244 244 244 / 0.14);
+    background-color: var(--color-grafite-2);
+    border: var(--borda) solid rgb(244 244 244 / 0.14);
 }
 
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
     .nav-glass {
-        background-color: rgb(17 19 21 / 0.6);
+        background-color: rgb(33 33 33 / 0.9);
         -webkit-backdrop-filter: blur(14px);
         backdrop-filter: blur(14px);
     }
 }
 
-/* Fundo de pontos, animação lenta e desligada com prefers-reduced-motion. */
+/* Fundo de pontos da landing. */
 .dots-bg {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background-image: radial-gradient(rgb(253 190 154 / 0.35) 1.5px, transparent 1.5px);
+    background-image: radial-gradient(rgb(29 200 134 / 0.3) 1.5px, transparent 1.5px);
     background-size: 28px 28px;
     mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
     -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
@@ -77,8 +136,235 @@
     }
 }
 
+/*
+ * Ticket: borda de 2px em volta + picote (meias-luas) recortado com máscara
+ * na linha que separa corpo e canhoto. --corte = posição do picote.
+ * Horizontal (padrão, celular): picote nas laterais, canhoto embaixo.
+ * Vertical (.ticket-lateral em telas ≥ sm): picote em cima/embaixo, canhoto à direita.
+ */
+.ticket {
+    --corte: calc(100% - 3.5rem);
+    position: relative;
+    background-color: var(--color-grafite);
+    padding: var(--borda);
+    border-radius: var(--radius-ticket);
+    -webkit-mask:
+        radial-gradient(circle var(--picote) at 0 var(--corte), #0000 98%, #000) top left / 51% 100%
+            no-repeat,
+        radial-gradient(circle var(--picote) at 100% var(--corte), #0000 98%, #000) top right / 51%
+            100% no-repeat;
+    mask:
+        radial-gradient(circle var(--picote) at 0 var(--corte), #0000 98%, #000) top left / 51% 100%
+            no-repeat,
+        radial-gradient(circle var(--picote) at 100% var(--corte), #0000 98%, #000) top right / 51%
+            100% no-repeat;
+}
+
+.ticket > .ticket-miolo {
+    border-radius: calc(var(--radius-ticket) - var(--borda));
+    background-color: var(--color-branco);
+    height: 100%;
+    -webkit-mask:
+        radial-gradient(
+                circle calc(var(--picote) + var(--borda)) at calc(-1 * var(--borda))
+                    calc(var(--corte) + var(--borda)),
+                #0000 98%,
+                #000
+            )
+            top left / 51% 100% no-repeat,
+        radial-gradient(
+                circle calc(var(--picote) + var(--borda)) at calc(100% + var(--borda))
+                    calc(var(--corte) + var(--borda)),
+                #0000 98%,
+                #000
+            )
+            top right / 51% 100% no-repeat;
+    mask:
+        radial-gradient(
+                circle calc(var(--picote) + var(--borda)) at calc(-1 * var(--borda))
+                    calc(var(--corte) + var(--borda)),
+                #0000 98%,
+                #000
+            )
+            top left / 51% 100% no-repeat,
+        radial-gradient(
+                circle calc(var(--picote) + var(--borda)) at calc(100% + var(--borda))
+                    calc(var(--corte) + var(--borda)),
+                #0000 98%,
+                #000
+            )
+            top right / 51% 100% no-repeat;
+}
+
+@media (min-width: 40rem) {
+    .ticket-lateral {
+        --corte: calc(100% - 5.5rem);
+        -webkit-mask:
+            radial-gradient(circle var(--picote) at var(--corte) 0, #0000 98%, #000) top left / 100%
+                51% no-repeat,
+            radial-gradient(circle var(--picote) at var(--corte) 100%, #0000 98%, #000) bottom
+                left / 100% 51% no-repeat;
+        mask:
+            radial-gradient(circle var(--picote) at var(--corte) 0, #0000 98%, #000) top left / 100%
+                51% no-repeat,
+            radial-gradient(circle var(--picote) at var(--corte) 100%, #0000 98%, #000) bottom
+                left / 100% 51% no-repeat;
+    }
+
+    .ticket-lateral > .ticket-miolo {
+        -webkit-mask:
+            radial-gradient(
+                    circle calc(var(--picote) + var(--borda)) at calc(var(--corte) + var(--borda))
+                        calc(-1 * var(--borda)),
+                    #0000 98%,
+                    #000
+                )
+                top left / 100% 51% no-repeat,
+            radial-gradient(
+                    circle calc(var(--picote) + var(--borda)) at calc(var(--corte) + var(--borda))
+                        calc(100% + var(--borda)),
+                    #0000 98%,
+                    #000
+                )
+                bottom left / 100% 51% no-repeat;
+        mask:
+            radial-gradient(
+                    circle calc(var(--picote) + var(--borda)) at calc(var(--corte) + var(--borda))
+                        calc(-1 * var(--borda)),
+                    #0000 98%,
+                    #000
+                )
+                top left / 100% 51% no-repeat,
+            radial-gradient(
+                    circle calc(var(--picote) + var(--borda)) at calc(var(--corte) + var(--borda))
+                        calc(100% + var(--borda)),
+                    #0000 98%,
+                    #000
+                )
+                bottom left / 100% 51% no-repeat;
+    }
+}
+
+/*
+ * Fundos da landing, tirados do mundo da rifa de papel:
+ * - bilhete: trama de segurança (guilhoché) como nos bilhetes de loteria, com borda picotada embaixo;
+ * - caderno: a folha pautada onde a rifa de papel anota um nome em cada número;
+ * - microimpressão: números miúdos em série, como no verso de um talão.
+ */
+.fundo-bilhete {
+    background-color: #e4f3ea;
+    background-image: url('/img/guilhoche.svg');
+    background-size: 240px 120px;
+    --dente: 9px;
+    -webkit-mask: radial-gradient(circle var(--dente) at 50% 100%, #0000 97%, #000) bottom /
+        calc(var(--dente) * 2.6) 100% repeat-x;
+    mask: radial-gradient(circle var(--dente) at 50% 100%, #0000 97%, #000) bottom /
+        calc(var(--dente) * 2.6) 100% repeat-x;
+}
+
+.fundo-caderno {
+    background-color: var(--color-branco);
+    background-image:
+        linear-gradient(
+            to right,
+            transparent 2.75rem,
+            rgb(165 51 51 / 0.35) 2.75rem,
+            rgb(165 51 51 / 0.35) calc(2.75rem + 2px),
+            transparent calc(2.75rem + 2px)
+        ),
+        linear-gradient(
+            to bottom,
+            transparent 31px,
+            rgb(54 104 212 / 0.16) 31px,
+            rgb(54 104 212 / 0.16) 32px
+        );
+    background-size:
+        100% 100%,
+        100% 32px;
+}
+
+.fundo-microimpressao {
+    background-image: url('/img/microimpressao.svg');
+    background-size: 312px 112px;
+}
+
+/* Carimbo do bilhete da landing: único momento animado da página. */
+.carimbo {
+    animation: carimbar 220ms var(--ease-pop) both;
+}
+
+@keyframes carimbar {
+    from {
+        opacity: 0;
+        transform: rotate(-7deg) scale(1.6);
+    }
+    to {
+        opacity: 1;
+        transform: rotate(-7deg) scale(1);
+    }
+}
+
+/* Barra "esgotada": listras, para não depender só de cor. */
+.listras {
+    background-image: repeating-linear-gradient(
+        -45deg,
+        var(--color-grafite) 0 6px,
+        var(--color-tinta-suave) 6px 12px
+    );
+}
+
+/* Tile da grade: sombra dura que "afunda" ao apertar. */
+.tile {
+    box-shadow: var(--shadow-dura-sm);
+    transition:
+        transform 120ms var(--ease-pop),
+        box-shadow 120ms var(--ease-pop),
+        background-color 120ms;
+}
+
+.tile:not(:disabled):active,
+.tile[aria-pressed='true'] {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 0 var(--color-grafite);
+}
+
+.tile:not(:disabled):hover {
+    transform: translate(-1px, -1px);
+    box-shadow: var(--shadow-dura-azul);
+}
+
+.tile[aria-pressed='true']:hover {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+}
+
+.botao-duro {
+    box-shadow: var(--shadow-dura-sm);
+    transition:
+        transform 120ms var(--ease-pop),
+        box-shadow 120ms var(--ease-pop);
+}
+
+.botao-duro:not(:disabled):active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
     .dots-bg {
         animation: none;
+    }
+
+    .tile:not(:disabled):hover {
+        transform: none;
     }
 }
