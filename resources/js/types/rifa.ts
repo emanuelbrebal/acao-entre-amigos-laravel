@@ -21,3 +21,23 @@ export interface Paginado<T> {
     last_page: number;
     total: number;
 }
+
+export type EstadoNumero = 'livre' | 'vendido' | 'meu';
+
+export interface NumeroRifa {
+    numero: number;
+    status: EstadoNumero;
+}
+
+export interface RifaDetalhe {
+    id: number;
+    titulo: string;
+    premiacao: string;
+    preco: number;
+    data_sorteio: string | null;
+    hora_sorteio: string | null;
+    imagem: string | null;
+    total: number;
+    ativado: boolean;
+    organizador: string;
+}
