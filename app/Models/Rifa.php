@@ -8,6 +8,11 @@ class Rifa extends Model
 {
     protected $table = 'rifa';
 
+    protected $casts = [
+        'data_sorteio' => 'date',
+        'ativado' => 'boolean',
+    ];
+
     protected $fillable = [
         'titulo_rifa',
         'preco_numeros',

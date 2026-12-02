@@ -10,9 +10,34 @@ use App\Http\Requests\CreateRaffleRequest;
 use App\Models\Rifa;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Gate;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class RifaController extends Controller
 {
+    public const POR_PAGINA = 12;
+
+    public function index(): Response
+    {
+        $rifas = Rifa::query()
+            ->where('ativado', true)
+            ->withCount(['numeros as livres' => fn ($q) => $q->where('comprado', false)])
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
+            ->paginate(self::POR_PAGINA)
+            ->through(fn (Rifa $rifa) => [
+                'id' => $rifa->id,
+                'titulo' => $rifa->titulo_rifa,
+                'preco' => (float) $rifa->preco_numeros,
+                'data_sorteio' => $rifa->data_sorteio?->toDateString(),
+                'imagem' => $rifa->imagem ? "/img/raffles/{$rifa->imagem}" : null,
+                'total' => $rifa->qtd_num,
+                'livres' => $rifa->livres,
+            ]);
+
+        return Inertia::render('rifas/index', ['rifas' => $rifas]);
+    }
+
     public function store(CreateRaffleRequest $request, CriarRifa $criarRifa): RedirectResponse
     {
         try {

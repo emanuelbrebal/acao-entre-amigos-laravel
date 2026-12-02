@@ -9,8 +9,7 @@ use Inertia\Inertia;
 
 Route::get('/', fn () => Inertia::render('welcome'))->name('home');
 
-// Placeholder: a listagem real chega na AEA-11.
-Route::get('/rifas', fn () => Inertia::render('rifas/index'))->name('rifas.index');
+Route::get('/rifas', [RifaController::class, 'index'])->name('rifas.index');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
