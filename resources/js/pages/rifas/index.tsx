@@ -1,56 +1,63 @@
 import { Head, Link } from '@inertiajs/react';
 
 import RifaCard from '@/components/rifa-card';
+import { EstadoVazio } from '@/components/ui/aviso';
+import { ButtonLink } from '@/components/ui/button';
+import AppLayout, { TituloPagina } from '@/layouts/app-layout';
 import type { Paginado, RifaResumo } from '@/types/rifa';
 
 export default function RifasIndex({ rifas }: { rifas: Paginado<RifaResumo> }) {
     return (
-        <>
+        <AppLayout>
             <Head title="Rifas" />
-            <main className="mx-auto max-w-6xl px-6 py-10">
-                <h1 className="text-3xl font-bold">Rifas ativas</h1>
-                <p className="mt-1 text-sm text-amber-900">
-                    Demonstração: nenhum pagamento é real.
-                </p>
+            <TituloPagina>Rifas ativas</TituloPagina>
 
-                {rifas.data.length === 0 ? (
-                    <p className="mt-10 rounded-md bg-slate-50 p-6 text-center text-slate-600">
-                        Nenhuma rifa ativa no momento. Volte em breve!
-                    </p>
-                ) : (
-                    <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                        {rifas.data.map((rifa) => (
-                            <li key={rifa.id} className="flex">
-                                <div className="flex w-full flex-col">
-                                    <RifaCard rifa={rifa} />
-                                </div>
-                            </li>
-                        ))}
-                    </ul>
-                )}
+            {rifas.data.length === 0 ? (
+                <EstadoVazio
+                    titulo="Nenhuma rifa ativa agora"
+                    instrucao="Quando uma instituição publicar uma rifa, ela aparece aqui. Volte em breve ou explore como o app funciona."
+                    acao={
+                        <ButtonLink href="/#como-funciona" variant="contorno">
+                            Ver como funciona
+                        </ButtonLink>
+                    }
+                />
+            ) : (
+                <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    {rifas.data.map((rifa) => (
+                        <li key={rifa.id} className="relative">
+                            <RifaCard rifa={rifa} />
+                        </li>
+                    ))}
+                </ul>
+            )}
 
-                {rifas.last_page > 1 && (
-                    <nav aria-label="Paginação" className="mt-8 flex flex-wrap gap-2">
-                        {rifas.links.map((link, i) =>
-                            link.url ? (
-                                <Link
-                                    key={i}
-                                    href={link.url}
-                                    aria-current={link.active ? 'page' : undefined}
-                                    className={`rounded border px-3 py-1 text-sm ${link.active ? 'bg-indigo-700 text-white' : ''}`}
-                                    dangerouslySetInnerHTML={{ __html: link.label }}
-                                />
-                            ) : (
-                                <span
-                                    key={i}
-                                    className="rounded border px-3 py-1 text-sm text-slate-400"
-                                    dangerouslySetInnerHTML={{ __html: link.label }}
-                                />
-                            ),
-                        )}
-                    </nav>
-                )}
-            </main>
-        </>
+            {rifas.last_page > 1 && (
+                <nav aria-label="Paginação" className="mt-10 flex flex-wrap justify-center gap-2">
+                    {rifas.links.map((link, i) =>
+                        link.url ? (
+                            <Link
+                                key={i}
+                                href={link.url}
+                                aria-current={link.active ? 'page' : undefined}
+                                className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-tile border-2 border-grafite px-3 text-sm font-semibold ${
+                                    link.active
+                                        ? 'bg-grafite text-papel'
+                                        : 'botao-duro bg-branco text-grafite hover:bg-papel'
+                                }`}
+                                dangerouslySetInnerHTML={{ __html: link.label }}
+                            />
+                        ) : (
+                            <span
+                                key={i}
+                                aria-disabled="true"
+                                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-tile border-2 border-linha px-3 text-sm text-tinta-suave"
+                                dangerouslySetInnerHTML={{ __html: link.label }}
+                            />
+                        ),
+                    )}
+                </nav>
+            )}
+        </AppLayout>
     );
 }
