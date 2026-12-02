@@ -13,11 +13,11 @@ export default function Welcome() {
     const logado = auth.user !== null;
 
     return (
-        <div className="landing">
+        <div className="min-h-screen overflow-x-clip bg-papel text-tinta">
             <Head title="Início" />
             <a
                 href="#conteudo"
-                className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-30 focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-landing-bg"
+                className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-30 focus:rounded-full focus:border-2 focus:border-grafite focus:bg-accent focus:px-4 focus:py-2 focus:text-grafite"
             >
                 Pular para o conteúdo
             </a>

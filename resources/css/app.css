@@ -112,7 +112,7 @@ body {
 
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
     .nav-glass {
-        background-color: rgb(33 33 33 / 0.72);
+        background-color: rgb(33 33 33 / 0.9);
         -webkit-backdrop-filter: blur(14px);
         backdrop-filter: blur(14px);
     }
@@ -242,6 +242,22 @@ body {
                     #000
                 )
                 bottom left / 100% 51% no-repeat;
+    }
+}
+
+/* Carimbo do bilhete da landing: único momento animado da página. */
+.carimbo {
+    animation: carimbar 220ms var(--ease-pop) both;
+}
+
+@keyframes carimbar {
+    from {
+        opacity: 0;
+        transform: rotate(-7deg) scale(1.6);
+    }
+    to {
+        opacity: 1;
+        transform: rotate(-7deg) scale(1);
     }
 }
 

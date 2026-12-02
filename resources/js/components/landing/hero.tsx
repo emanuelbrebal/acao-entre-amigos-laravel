@@ -1,52 +1,114 @@
+import { useState } from 'react';
+
+import NumberGrid from '@/components/number-grid';
 import { ButtonLink } from '@/components/ui/button';
-import DotsBackground from '@/components/ui/dots-background';
+import Ticket, { NumeroBilhete } from '@/components/ui/ticket';
+import type { NumeroRifa } from '@/types/rifa';
 
 import { LOGIN_COMPRADOR, LOGIN_ORGANIZADOR } from './constantes';
+
+const VENDIDOS = new Set([3, 8, 11, 14, 19, 22, 27]);
+const MEUS = new Set([6, 25]);
+const NUMEROS: NumeroRifa[] = Array.from({ length: 30 }, (_, i) => {
+    const numero = i + 1;
+    return {
+        numero,
+        status: VENDIDOS.has(numero) ? 'vendido' : MEUS.has(numero) ? 'meu' : 'livre',
+    };
+});
+
+/** Bilhete de demonstração: tocar num número livre "crava" o número no canhoto. */
+function BilheteDemo() {
+    const [cravado, setCravado] = useState<number | null>(null);
+    const selecionados = new Set(cravado === null ? [] : [cravado]);
+
+    return (
+        <div className="relative [filter:drop-shadow(6px_6px_0_var(--color-grafite))]">
+            <Ticket
+                as="div"
+                lateral
+                canhoto={
+                    cravado === null ? (
+                        <p className="text-center text-sm leading-tight text-tinta-suave">
+                            Seu
+                            <br className="max-sm:hidden" /> número
+                        </p>
+                    ) : (
+                        <NumeroBilhete numero={cravado} />
+                    )
+                }
+            >
+                <div className="relative flex flex-col gap-4 p-4 sm:p-5">
+                    <div className="flex items-baseline justify-between gap-3">
+                        <p className="font-display-wide text-xl text-grafite">Bicicleta aro 29</p>
+                        <p className="text-sm whitespace-nowrap text-tinta-suave">
+                            R$ 5,00 o número
+                        </p>
+                    </div>
+
+                    <NumberGrid
+                        numeros={NUMEROS}
+                        selecionados={selecionados}
+                        onToggle={(n) => setCravado((atual) => (atual === n ? null : n))}
+                    />
+
+                    <p aria-live="polite" className="min-h-6 text-sm text-tinta-suave">
+                        {cravado === null
+                            ? 'Toque num número livre para experimentar.'
+                            : `O ${cravado} é seu. Ninguém mais consegue comprá-lo.`}
+                    </p>
+                </div>
+            </Ticket>
+            {cravado !== null && (
+                <p
+                    key={cravado}
+                    aria-hidden="true"
+                    className="carimbo pointer-events-none absolute -top-5 right-4 z-10 rotate-[-7deg] rounded-tile border-[3px] border-grafite bg-accent px-3 py-1 font-display-wide text-2xl text-grafite sm:-top-7 sm:right-24 sm:text-3xl"
+                >
+                    Cravei o {cravado}!
+                </p>
+            )}
+        </div>
+    );
+}
 
 export default function Hero({ logado }: { logado: boolean }) {
     return (
         <section
             aria-labelledby="titulo-hero"
-            className="relative flex min-h-screen items-center justify-center px-6 py-32"
+            className="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pt-32 pb-20 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:gap-16 lg:pt-40 lg:pb-16"
         >
-            <DotsBackground />
-            <div className="relative flex w-full max-w-3xl flex-col items-center gap-8 text-center">
-                <p className="rounded-full border-2 border-accent/40 px-4 py-2 text-sm text-landing-fg">
-                    Demonstração · dados fictícios
-                </p>
+            <div className="flex flex-col items-start gap-6">
                 <h1
                     id="titulo-hero"
-                    className="font-display-wide text-6xl leading-none sm:text-8xl"
+                    className="font-display-wide text-[clamp(3.25rem,8vw,6.5rem)] leading-[0.9] text-balance text-grafite"
                 >
-                    Cravei<span className="text-accent">!</span>
+                    Cada número tem um dono só.
                 </h1>
-                <p className="font-display-wide -mt-4 text-xl text-landing-fg sm:text-2xl">
-                    Ação entre amigos, do jeito digital.
-                </p>
-                <p className="max-w-xl text-lg text-landing-muted">
-                    Instituições criam a campanha. Compradores escolhem os números. Cada número tem
-                    um dono só.
+                <p className="max-w-[34ch] text-lg leading-relaxed text-tinta-suave sm:text-xl">
+                    A instituição cria a rifa, os amigos escolhem os números e o Cravei! garante que
+                    ninguém compra o mesmo número duas vezes.
                 </p>
                 <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
                     {logado ? (
-                        <ButtonLink href="/rifas" className="min-h-11">
-                            Ver rifas
-                        </ButtonLink>
+                        <ButtonLink href="/rifas">Ver rifas</ButtonLink>
                     ) : (
                         <>
-                            <ButtonLink href={LOGIN_ORGANIZADOR} className="min-h-11">
+                            <ButtonLink href={LOGIN_ORGANIZADOR}>
                                 Entrar como instituição
                             </ButtonLink>
-                            <ButtonLink href={LOGIN_COMPRADOR} variant="ghost" className="min-h-11">
+                            <ButtonLink href={LOGIN_COMPRADOR} variant="contorno">
                                 Entrar como comprador
                             </ButtonLink>
                         </>
                     )}
                 </div>
-                <p className="text-sm text-landing-muted">
-                    Nenhum pagamento é real. Tudo aqui é demonstração.
+                <p className="text-sm text-tinta-suave">
+                    Demonstração com dados fictícios. Nenhum pagamento é real.
                 </p>
             </div>
+
+            <BilheteDemo />
         </section>
     );
 }
