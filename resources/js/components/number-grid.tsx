@@ -18,8 +18,10 @@ type EstadoVisual = EstadoNumero | 'selecionado';
  */
 const ESTILOS: Record<EstadoVisual, string> = {
     livre: 'tile cursor-pointer border-grafite bg-branco text-grafite hover:bg-papel',
-    selecionado: 'tile cursor-pointer border-grafite bg-azul text-branco ring-2 ring-azul ring-offset-2 ring-offset-papel',
-    vendido: 'cursor-not-allowed border-grafite bg-grafite text-landing-muted line-through decoration-2',
+    selecionado:
+        'tile cursor-pointer border-grafite bg-azul text-branco ring-2 ring-azul ring-offset-2 ring-offset-papel',
+    vendido:
+        'cursor-not-allowed border-grafite bg-grafite text-landing-muted line-through decoration-2',
     meu: 'cursor-not-allowed border-grafite bg-accent text-grafite',
 };
 

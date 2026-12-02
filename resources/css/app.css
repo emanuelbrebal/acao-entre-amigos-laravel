@@ -143,11 +143,15 @@ body {
     padding: var(--borda);
     border-radius: var(--radius-ticket);
     -webkit-mask:
-        radial-gradient(circle var(--picote) at 0 var(--corte), #0000 98%, #000) top left / 51% 100% no-repeat,
-        radial-gradient(circle var(--picote) at 100% var(--corte), #0000 98%, #000) top right / 51% 100% no-repeat;
+        radial-gradient(circle var(--picote) at 0 var(--corte), #0000 98%, #000) top left / 51% 100%
+            no-repeat,
+        radial-gradient(circle var(--picote) at 100% var(--corte), #0000 98%, #000) top right / 51%
+            100% no-repeat;
     mask:
-        radial-gradient(circle var(--picote) at 0 var(--corte), #0000 98%, #000) top left / 51% 100% no-repeat,
-        radial-gradient(circle var(--picote) at 100% var(--corte), #0000 98%, #000) top right / 51% 100% no-repeat;
+        radial-gradient(circle var(--picote) at 0 var(--corte), #0000 98%, #000) top left / 51% 100%
+            no-repeat,
+        radial-gradient(circle var(--picote) at 100% var(--corte), #0000 98%, #000) top right / 51%
+            100% no-repeat;
 }
 
 .ticket > .ticket-miolo {
@@ -155,31 +159,83 @@ body {
     background-color: var(--color-branco);
     height: 100%;
     -webkit-mask:
-        radial-gradient(circle calc(var(--picote) + var(--borda)) at calc(-1 * var(--borda)) calc(var(--corte) + var(--borda)), #0000 98%, #000) top left / 51% 100% no-repeat,
-        radial-gradient(circle calc(var(--picote) + var(--borda)) at calc(100% + var(--borda)) calc(var(--corte) + var(--borda)), #0000 98%, #000) top right / 51% 100% no-repeat;
+        radial-gradient(
+                circle calc(var(--picote) + var(--borda)) at calc(-1 * var(--borda))
+                    calc(var(--corte) + var(--borda)),
+                #0000 98%,
+                #000
+            )
+            top left / 51% 100% no-repeat,
+        radial-gradient(
+                circle calc(var(--picote) + var(--borda)) at calc(100% + var(--borda))
+                    calc(var(--corte) + var(--borda)),
+                #0000 98%,
+                #000
+            )
+            top right / 51% 100% no-repeat;
     mask:
-        radial-gradient(circle calc(var(--picote) + var(--borda)) at calc(-1 * var(--borda)) calc(var(--corte) + var(--borda)), #0000 98%, #000) top left / 51% 100% no-repeat,
-        radial-gradient(circle calc(var(--picote) + var(--borda)) at calc(100% + var(--borda)) calc(var(--corte) + var(--borda)), #0000 98%, #000) top right / 51% 100% no-repeat;
+        radial-gradient(
+                circle calc(var(--picote) + var(--borda)) at calc(-1 * var(--borda))
+                    calc(var(--corte) + var(--borda)),
+                #0000 98%,
+                #000
+            )
+            top left / 51% 100% no-repeat,
+        radial-gradient(
+                circle calc(var(--picote) + var(--borda)) at calc(100% + var(--borda))
+                    calc(var(--corte) + var(--borda)),
+                #0000 98%,
+                #000
+            )
+            top right / 51% 100% no-repeat;
 }
 
 @media (min-width: 40rem) {
     .ticket-lateral {
         --corte: calc(100% - 5.5rem);
         -webkit-mask:
-            radial-gradient(circle var(--picote) at var(--corte) 0, #0000 98%, #000) top left / 100% 51% no-repeat,
-            radial-gradient(circle var(--picote) at var(--corte) 100%, #0000 98%, #000) bottom left / 100% 51% no-repeat;
+            radial-gradient(circle var(--picote) at var(--corte) 0, #0000 98%, #000) top left / 100%
+                51% no-repeat,
+            radial-gradient(circle var(--picote) at var(--corte) 100%, #0000 98%, #000) bottom
+                left / 100% 51% no-repeat;
         mask:
-            radial-gradient(circle var(--picote) at var(--corte) 0, #0000 98%, #000) top left / 100% 51% no-repeat,
-            radial-gradient(circle var(--picote) at var(--corte) 100%, #0000 98%, #000) bottom left / 100% 51% no-repeat;
+            radial-gradient(circle var(--picote) at var(--corte) 0, #0000 98%, #000) top left / 100%
+                51% no-repeat,
+            radial-gradient(circle var(--picote) at var(--corte) 100%, #0000 98%, #000) bottom
+                left / 100% 51% no-repeat;
     }
 
     .ticket-lateral > .ticket-miolo {
         -webkit-mask:
-            radial-gradient(circle calc(var(--picote) + var(--borda)) at calc(var(--corte) + var(--borda)) calc(-1 * var(--borda)), #0000 98%, #000) top left / 100% 51% no-repeat,
-            radial-gradient(circle calc(var(--picote) + var(--borda)) at calc(var(--corte) + var(--borda)) calc(100% + var(--borda)), #0000 98%, #000) bottom left / 100% 51% no-repeat;
+            radial-gradient(
+                    circle calc(var(--picote) + var(--borda)) at calc(var(--corte) + var(--borda))
+                        calc(-1 * var(--borda)),
+                    #0000 98%,
+                    #000
+                )
+                top left / 100% 51% no-repeat,
+            radial-gradient(
+                    circle calc(var(--picote) + var(--borda)) at calc(var(--corte) + var(--borda))
+                        calc(100% + var(--borda)),
+                    #0000 98%,
+                    #000
+                )
+                bottom left / 100% 51% no-repeat;
         mask:
-            radial-gradient(circle calc(var(--picote) + var(--borda)) at calc(var(--corte) + var(--borda)) calc(-1 * var(--borda)), #0000 98%, #000) top left / 100% 51% no-repeat,
-            radial-gradient(circle calc(var(--picote) + var(--borda)) at calc(var(--corte) + var(--borda)) calc(100% + var(--borda)), #0000 98%, #000) bottom left / 100% 51% no-repeat;
+            radial-gradient(
+                    circle calc(var(--picote) + var(--borda)) at calc(var(--corte) + var(--borda))
+                        calc(-1 * var(--borda)),
+                    #0000 98%,
+                    #000
+                )
+                top left / 100% 51% no-repeat,
+            radial-gradient(
+                    circle calc(var(--picote) + var(--borda)) at calc(var(--corte) + var(--borda))
+                        calc(100% + var(--borda)),
+                    #0000 98%,
+                    #000
+                )
+                bottom left / 100% 51% no-repeat;
     }
 }
 
@@ -219,7 +275,9 @@ body {
 
 .botao-duro {
     box-shadow: var(--shadow-dura-sm);
-    transition: transform 120ms var(--ease-pop), box-shadow 120ms var(--ease-pop);
+    transition:
+        transform 120ms var(--ease-pop),
+        box-shadow 120ms var(--ease-pop);
 }
 
 .botao-duro:not(:disabled):active {

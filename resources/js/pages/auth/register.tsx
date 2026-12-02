@@ -51,12 +51,12 @@ export default function Register({ papel }: { papel?: Papel | null }) {
                             <span>
                                 <strong>{p.titulo}</strong>
                                 <br />
-                                <span className="text-slate-600">{p.descricao}</span>
+                                <span className="text-tinta-suave">{p.descricao}</span>
                             </span>
                         </label>
                     ))}
                     {form.errors.role && (
-                        <p role="alert" className="text-sm text-red-700">
+                        <p role="alert" className="text-sm text-erro">
                             {form.errors.role}
                         </p>
                     )}
@@ -103,14 +103,14 @@ export default function Register({ papel }: { papel?: Papel | null }) {
                 <button
                     type="submit"
                     disabled={form.processing}
-                    className="rounded-md bg-indigo-700 px-4 py-2 font-medium text-white disabled:opacity-60"
+                    className="botao-duro min-h-11 rounded-pill border-2 border-grafite bg-accent px-6 font-semibold text-grafite hover:bg-[#d4ff5c] disabled:opacity-60"
                 >
                     Criar conta
                 </button>
             </form>
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-tinta-suave">
                 Já tem conta?{' '}
-                <Link href="/login" className="font-medium text-indigo-700 underline">
+                <Link href="/login" className="font-medium text-azul underline">
                     Entrar
                 </Link>
             </p>

@@ -26,9 +26,7 @@ export default function Ticket({
 }: TicketProps) {
     return (
         <Tag className={`ticket ${lateral ? 'ticket-lateral' : ''} ${className}`.trim()} {...rest}>
-            <div
-                className={`ticket-miolo flex flex-col ${lateral ? 'sm:flex-row' : ''}`.trim()}
-            >
+            <div className={`ticket-miolo flex flex-col ${lateral ? 'sm:flex-row' : ''}`.trim()}>
                 <div className="min-w-0 flex-1">{children}</div>
                 <div
                     className={`flex h-[calc(3.5rem-2px)] shrink-0 items-center justify-center gap-2 border-t-2 border-dashed border-grafite/40 px-4 ${

@@ -1,5 +1,13 @@
 import { Head, Link, router, usePage } from '@inertiajs/react';
-import { ArrowLeft, CalendarDays, Gift, ImageOff, LogIn, Ticket as TicketIcon, Users } from 'lucide-react';
+import {
+    ArrowLeft,
+    CalendarDays,
+    Gift,
+    ImageOff,
+    LogIn,
+    Ticket as TicketIcon,
+    Users,
+} from 'lucide-react';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 
 import ConfirmarCompraModal from '@/components/confirmar-compra-modal';
@@ -90,7 +98,9 @@ export default function RifaShow({ rifa, numeros, limite, pode_comprar }: ShowPr
                             <span className="text-sm text-landing-muted">
                                 {qtd === 1 ? 'número' : 'números'} ·{' '}
                             </span>
-                            <strong className="numero-display text-xl">{formatarMoeda(total)}</strong>
+                            <strong className="numero-display text-xl">
+                                {formatarMoeda(total)}
+                            </strong>
                         </p>
                         {pode_comprar ? (
                             <div className="flex items-center gap-2">
