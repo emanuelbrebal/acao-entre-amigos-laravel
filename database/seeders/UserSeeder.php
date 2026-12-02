@@ -2,23 +2,29 @@
 
 namespace Database\Seeders;
 
-use App\Models\Usuarios;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 
 class UserSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
+     * Usuários fictícios para desenvolvimento (senha: "password").
      */
     public function run(): void
     {
-        Usuarios::create([
-            'nome' => 'Lara Veloso',
-            'cpf' => '12193661456',
+        User::factory()->comprador()->create([
+            'name' => 'Lara Veloso',
             'email' => 'laraveloso@gmail.com',
-            'password' => bcrypt('123'),
-            'celular' => '82999654909',
-            'endereco' => 'Rua das laranjeiras 123',
+        ]);
+
+        User::factory()->organizador()->create([
+            'name' => 'Casa da Acácia',
+            'email' => 'casadaacacia@gmail.com',
+        ]);
+
+        User::factory()->organizador()->create([
+            'name' => 'Casa do Jambeiro',
+            'email' => 'jamboebom@gmail.com',
         ]);
     }
 }

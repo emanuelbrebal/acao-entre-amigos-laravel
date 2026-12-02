@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Actions\CriarRifa;
+use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 
@@ -14,8 +15,10 @@ class RifaSeeder extends Seeder
     public function run(): void
     {
         $criarRifa = new CriarRifa;
+        $casaAcacia = User::where('email', 'casadaacacia@gmail.com')->firstOrFail()->id;
+        $casaJambeiro = User::where('email', 'jamboebom@gmail.com')->firstOrFail()->id;
 
-        $criarRifa->execute(1, [
+        $criarRifa->execute($casaAcacia, [
             'titulo_rifa' => 'carro 0km',
             'preco_numeros' => '10',
             'premiacao' => 'peugeot 208 0km',
@@ -24,7 +27,7 @@ class RifaSeeder extends Seeder
             'imagem' => 'Peugeot-208-2025-Brasil-17.webp',
             'qtd_num' => '1000',
         ]);
-        $criarRifa->execute(1, [
+        $criarRifa->execute($casaAcacia, [
             'titulo_rifa' => 'moto 0km',
             'preco_numeros' => '12',
             'premiacao' => 'royal enfield hunter 350cc 0km',
@@ -33,7 +36,7 @@ class RifaSeeder extends Seeder
             'hora_sorteio' => '12:30',
             'qtd_num' => '25',
         ]);
-        $criarRifa->execute(1, [
+        $criarRifa->execute($casaAcacia, [
             'titulo_rifa' => 'pintura a óleo',
             'preco_numeros' => '100',
             'premiacao' => 'pintura a óleo feito pelo artista: Askdsao',
@@ -42,7 +45,7 @@ class RifaSeeder extends Seeder
             'hora_sorteio' => '17:30',
             'qtd_num' => '1000',
         ]);
-        $criarRifa->execute(2, [
+        $criarRifa->execute($casaJambeiro, [
             'titulo_rifa' => 'Kit cozinha',
             'preco_numeros' => '5',
             'premiacao' => 'Jogo de panela e utensilios',

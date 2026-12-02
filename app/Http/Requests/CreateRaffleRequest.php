@@ -2,8 +2,8 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Rifa;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Support\Facades\Auth;
 
 class CreateRaffleRequest extends FormRequest
 {
@@ -12,8 +12,8 @@ class CreateRaffleRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        // Só instituição logada cria rifa; a instituição vem da sessão, não do formulário.
-        return Auth::guard('instituicao')->check();
+        // Só organizador cria rifa; o organizador vem da sessão, não do formulário.
+        return $this->user()?->can('create', Rifa::class) ?? false;
     }
 
     /**

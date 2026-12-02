@@ -17,7 +17,7 @@ class Rifa extends Model
         'qtd_num',
         'imagem',
         'id_usuario_vencedor',
-        'id_instituicao',
+        'organizador_id',
     ];
 
     public function numeros()
@@ -27,11 +27,11 @@ class Rifa extends Model
 
     public function user_vencedor()
     {
-        return $this->belongsTo(Usuarios::class, 'id_usuario_vencedor');
+        return $this->belongsTo(User::class, 'id_usuario_vencedor');
     }
 
-    public function instituicao()
+    public function organizador()
     {
-        return $this->belongsTo(Instituicao::class, 'id_instituicao');
+        return $this->belongsTo(User::class, 'organizador_id');
     }
 }

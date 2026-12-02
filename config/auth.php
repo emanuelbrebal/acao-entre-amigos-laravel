@@ -40,14 +40,6 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
-        'usuarios' => [
-            'driver' => 'session',
-            'provider' => 'usuarios',
-        ],
-        'instituicao' => [
-            'driver' => 'session',
-            'provider' => 'instituicao',
-        ],
     ],
 
     /*
@@ -72,17 +64,6 @@ return [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', App\Models\User::class),
         ],
-
-        'usuarios' => [
-            'driver' => 'eloquent',
-            'model' => App\Models\Usuarios::class,
-        ],
-
-        'instituicao' => [
-            'driver' => 'eloquent',
-            'model' => App\Models\Instituicao::class,
-        ],
-
     ],
 
     /*

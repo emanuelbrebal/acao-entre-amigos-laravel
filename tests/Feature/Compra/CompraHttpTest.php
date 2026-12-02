@@ -7,19 +7,19 @@ it('compra pela rota e grava o comprador', function () {
     $rifa = Fabrica::rifa();
     $ana = Fabrica::comprador();
 
-    $this->actingAs($ana, 'usuarios')
+    $this->actingAs($ana)
         ->from("/rifa/{$rifa->id}")
         ->post('/buy-raffle-numbers', ['id_rifa' => $rifa->id, 'selecionados' => '3, 1, 2'])
         ->assertRedirect("/rifa/{$rifa->id}")
         ->assertSessionHas('success');
 
-    expect(Numero::where('comprador', $ana->id)->count())->toBe(3);
+    expect(Numero::where('comprador_id', $ana->id)->count())->toBe(3);
 });
 
 it('seleção vazia volta com erro e não grava nada', function () {
     $rifa = Fabrica::rifa();
 
-    $this->actingAs(Fabrica::comprador(), 'usuarios')
+    $this->actingAs(Fabrica::comprador())
         ->from("/rifa/{$rifa->id}")
         ->post('/buy-raffle-numbers', ['id_rifa' => $rifa->id, 'selecionados' => ''])
         ->assertRedirect("/rifa/{$rifa->id}")
@@ -31,17 +31,17 @@ it('seleção vazia volta com erro e não grava nada', function () {
 it('o texto "Nenhuma cota selecionada." vira erro de validação', function () {
     $rifa = Fabrica::rifa();
 
-    $this->actingAs(Fabrica::comprador(), 'usuarios')
+    $this->actingAs(Fabrica::comprador())
         ->post('/buy-raffle-numbers', ['id_rifa' => $rifa->id, 'selecionados' => 'Nenhuma cota selecionada.'])
         ->assertSessionHasErrors(['numeros' => 'Selecione ao menos uma cota.']);
 
     expect(Numero::where('comprado', true)->count())->toBe(0);
 });
 
-it('instituição logada comprando recebe 403', function () {
+it('organizador comprando recebe 403', function () {
     $rifa = Fabrica::rifa();
 
-    $this->actingAs(Fabrica::instituicao(), 'instituicao')
+    $this->actingAs(Fabrica::organizador(2))
         ->post('/buy-raffle-numbers', ['id_rifa' => $rifa->id, 'selecionados' => '1'])
         ->assertForbidden();
 
@@ -53,21 +53,21 @@ it('número vendido mostra a mensagem "cota X já foi vendida"', function () {
     $ana = Fabrica::comprador(1);
     $bia = Fabrica::comprador(2);
 
-    $this->actingAs($ana, 'usuarios')->post('/buy-raffle-numbers', ['id_rifa' => $rifa->id, 'selecionados' => '5']);
+    $this->actingAs($ana)->post('/buy-raffle-numbers', ['id_rifa' => $rifa->id, 'selecionados' => '5']);
 
-    $this->actingAs($bia, 'usuarios')
+    $this->actingAs($bia)
         ->from("/rifa/{$rifa->id}")
         ->post('/buy-raffle-numbers', ['id_rifa' => $rifa->id, 'selecionados' => '4, 5'])
         ->assertRedirect("/rifa/{$rifa->id}")
         ->assertSessionHasErrors(['compra' => 'A cota 5 já foi vendida.']);
 
-    expect(Numero::where('comprador', $bia->id)->count())->toBe(0);
+    expect(Numero::where('comprador_id', $bia->id)->count())->toBe(0);
 });
 
 it('mais de 20 cotas volta com erro', function () {
     $rifa = Fabrica::rifa();
 
-    $this->actingAs(Fabrica::comprador(), 'usuarios')
+    $this->actingAs(Fabrica::comprador())
         ->post('/buy-raffle-numbers', ['id_rifa' => $rifa->id, 'selecionados' => implode(', ', range(1, 21))])
         ->assertSessionHasErrors('compra');
 

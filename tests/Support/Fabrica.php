@@ -3,39 +3,35 @@
 namespace Tests\Support;
 
 use App\Actions\CriarRifa;
-use App\Models\Instituicao;
 use App\Models\Rifa;
-use App\Models\Usuarios;
+use App\Models\User;
 
-/** Criação de dados de teste (sem factories, o projeto ainda não tem). */
+/** Criação de dados de teste. */
 class Fabrica
 {
-    public static function instituicao(string $cnpj = '12345678000199'): Instituicao
+    public static function organizador(int $n = 1): User
     {
-        return Instituicao::firstOrCreate(['cnpj' => $cnpj], [
-            'nome' => "Instituição {$cnpj}",
-            'email' => "{$cnpj}@teste.dev",
-            'celular' => '82999999999',
-            'endereco' => 'Rua da Instituição',
-            'password' => bcrypt('x'),
+        return User::factory()->organizador()->create([
+            'name' => "Organizador {$n}",
+            'email' => "organizador{$n}@teste.dev",
         ]);
     }
 
-    public static function comprador(int $n = 1): Usuarios
+    public static function comprador(int $n = 1): User
     {
-        return Usuarios::firstOrCreate(['cpf' => str_pad((string) $n, 11, '0', STR_PAD_LEFT)], [
-            'nome' => "Comprador {$n}",
-            'email' => "comprador{$n}@teste.dev",
-            'password' => bcrypt("senha{$n}"),
-            'celular' => '82999999999',
-            'endereco' => "Rua {$n}",
-        ]);
+        return User::firstWhere('email', "comprador{$n}@teste.dev")
+            ?? User::factory()->comprador()->create([
+                'name' => "Comprador {$n}",
+                'email' => "comprador{$n}@teste.dev",
+            ]);
     }
 
     /** Rifa criada pela Action real, com todos os números 1..qtd livres. */
-    public static function rifa(int $qtdNum = 100, array $extra = []): Rifa
+    public static function rifa(int $qtdNum = 100, array $extra = [], ?User $organizador = null): Rifa
     {
-        $rifa = app(CriarRifa::class)->execute(self::instituicao()->id, array_merge([
+        $organizador ??= User::firstWhere('email', 'organizador1@teste.dev') ?? self::organizador(1);
+
+        $rifa = app(CriarRifa::class)->execute($organizador->id, array_merge([
             'titulo_rifa' => 'Rifa de teste',
             'preco_numeros' => '10',
             'premiacao' => 'Prêmio',

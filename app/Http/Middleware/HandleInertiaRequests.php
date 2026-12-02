@@ -24,27 +24,21 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'auth' => [
-                'user' => $this->authUser(),
+                'user' => $this->authUser($request),
             ],
         ];
     }
 
-    /**
-     * Formato já no padrão da unificação de usuários (AEA-10): id, name, email, role.
-     * Até lá, vem dos dois guards legados.
-     *
-     * @return array{id: int, name: string, email: string, role: string}|null
-     */
-    private function authUser(): ?array
+    /** @return array{id: int, name: string, email: string, role: string}|null */
+    private function authUser(Request $request): ?array
     {
-        if ($comprador = auth('usuarios')->user()) {
-            return ['id' => $comprador->id, 'name' => $comprador->nome, 'email' => $comprador->email, 'role' => 'comprador'];
-        }
+        $user = $request->user();
 
-        if ($organizador = auth('instituicao')->user()) {
-            return ['id' => $organizador->id, 'name' => $organizador->nome, 'email' => $organizador->email, 'role' => 'organizador'];
-        }
-
-        return null;
+        return $user ? [
+            'id' => $user->id,
+            'name' => $user->name,
+            'email' => $user->email,
+            'role' => $user->role,
+        ] : null;
     }
 }

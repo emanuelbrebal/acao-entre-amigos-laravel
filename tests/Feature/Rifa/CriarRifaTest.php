@@ -1,24 +1,11 @@
 <?php
 
 use App\Actions\CriarRifa;
-use App\Models\Instituicao;
 use App\Models\Numero;
 use App\Models\Rifa;
-use App\Models\Usuarios;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
-
-function novaInstituicao(string $cnpj = '12345678000199'): Instituicao
-{
-    return Instituicao::create([
-        'nome' => "Instituição {$cnpj}",
-        'cnpj' => $cnpj,
-        'email' => "{$cnpj}@teste.dev",
-        'celular' => '82999999999',
-        'endereco' => 'Rua da Instituição',
-        'password' => bcrypt('x'),
-    ]);
-}
+use Tests\Support\Fabrica;
 
 function dadosRifa(array $extra = []): array
 {
@@ -47,7 +34,7 @@ afterEach(function () {
 });
 
 it('gera exatamente os números 1..qtd_num, todos livres', function () {
-    $rifa = app(CriarRifa::class)->execute(novaInstituicao()->id, dadosRifa(['qtd_num' => 50]));
+    $rifa = app(CriarRifa::class)->execute(Fabrica::organizador()->id, dadosRifa(['qtd_num' => 50]));
 
     $numeros = Numero::where('id_rifa', $rifa->id)->orderBy('descricao')->get();
 
@@ -57,7 +44,7 @@ it('gera exatamente os números 1..qtd_num, todos livres', function () {
 });
 
 it('gera 1000 números em lotes', function () {
-    $rifa = app(CriarRifa::class)->execute(novaInstituicao()->id, dadosRifa(['qtd_num' => 1000]));
+    $rifa = app(CriarRifa::class)->execute(Fabrica::organizador()->id, dadosRifa(['qtd_num' => 1000]));
 
     expect(Numero::where('id_rifa', $rifa->id)->count())->toBe(1000);
 });
@@ -69,34 +56,31 @@ it('não deixa rifa órfã se a criação dos números falhar (rollback)', funct
         }
     });
 
-    $instituicao = novaInstituicao();
+    $organizador = Fabrica::organizador();
 
-    expect(fn () => app(CriarRifa::class)->execute($instituicao->id, dadosRifa()))
+    expect(fn () => app(CriarRifa::class)->execute($organizador->id, dadosRifa()))
         ->toThrow(RuntimeException::class);
 
     expect(Rifa::count())->toBe(0)->and(Numero::count())->toBe(0);
 });
 
-it('instituição logada cria a rifa com os números', function () {
-    $instituicao = novaInstituicao();
+it('organizador logado cria a rifa com os números', function () {
+    $organizador = Fabrica::organizador();
 
-    $this->actingAs($instituicao, 'instituicao')
+    $this->actingAs($organizador)
         ->post('/create-raffle/store', dadosFormulario(['qtd_num' => 20]))
-        ->assertRedirect(route('redirecionarHome'))
+        ->assertRedirect(route('rifas.index'))
         ->assertSessionHas('success');
 
     $rifa = Rifa::sole();
-    expect($rifa->id_instituicao)->toBe($instituicao->id)
+    expect($rifa->organizador_id)->toBe($organizador->id)
         ->and(Numero::where('id_rifa', $rifa->id)->count())->toBe(20);
 });
 
-it('usuário comprador recebe 403 ao criar rifa', function () {
-    $comprador = Usuarios::create([
-        'nome' => 'Comprador', 'cpf' => '00000000001', 'email' => 'c@teste.dev',
-        'password' => bcrypt('x'), 'celular' => '82999999999', 'endereco' => 'Rua C',
-    ]);
+it('comprador recebe 403 ao criar rifa', function () {
+    $comprador = Fabrica::comprador();
 
-    $this->actingAs($comprador, 'usuarios')
+    $this->actingAs($comprador)
         ->post('/create-raffle/store', dadosFormulario())
         ->assertForbidden();
 
@@ -109,19 +93,19 @@ it('visitante não cria rifa', function () {
     expect(Rifa::count())->toBe(0);
 });
 
-it('ignora o id_instituicao enviado no corpo', function () {
-    $logada = novaInstituicao('11111111000111');
-    $alheia = novaInstituicao('22222222000122');
+it('ignora o organizador_id enviado no corpo', function () {
+    $logada = Fabrica::organizador(1);
+    $alheio = Fabrica::organizador(2);
 
-    $this->actingAs($logada, 'instituicao')
-        ->post('/create-raffle/store', dadosFormulario(['id_instituicao' => $alheia->id]))
+    $this->actingAs($logada)
+        ->post('/create-raffle/store', dadosFormulario(['organizador_id' => $alheio->id]))
         ->assertSessionHas('success');
 
-    expect(Rifa::sole()->id_instituicao)->toBe($logada->id);
+    expect(Rifa::sole()->organizador_id)->toBe($logada->id);
 });
 
 it('rejeita qtd_num fora de 1..1000 com erro de validação', function (int $qtd) {
-    $this->actingAs(novaInstituicao(), 'instituicao')
+    $this->actingAs(Fabrica::organizador())
         ->post('/create-raffle/store', dadosFormulario(['qtd_num' => $qtd]))
         ->assertSessionHasErrors('qtd_num');
 

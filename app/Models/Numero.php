@@ -11,7 +11,7 @@ class Numero extends Model
     protected $fillable = [
         'descricao',
         'comprado',
-        'comprador',
+        'comprador_id',
         'id_rifa',
     ];
 
@@ -22,6 +22,6 @@ class Numero extends Model
 
     public function usuario()
     {
-        return $this->belongsTo(Usuarios::class, 'comprador', 'id');
+        return $this->belongsTo(User::class, 'comprador_id');
     }
 }

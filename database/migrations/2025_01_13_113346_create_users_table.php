@@ -17,6 +17,8 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            // organizador cria rifas; comprador compra números (nunca os dois).
+            $table->enum('role', ['organizador', 'comprador'])->index();
             $table->rememberToken();
             $table->timestamps();
         });

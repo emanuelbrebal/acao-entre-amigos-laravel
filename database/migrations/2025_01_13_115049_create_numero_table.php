@@ -16,8 +16,7 @@ return new class extends Migration
             $table->unsignedBigInteger('descricao');
             $table->boolean('comprado')->default(false);
 
-            $table->bigInteger('comprador')->nullable();
-            $table->foreign('comprador')->references('id')->on('usuarios');
+            $table->foreignId('comprador_id')->nullable()->constrained('users');
 
             $table->unsignedBigInteger('id_rifa');
             $table->foreign('id_rifa')->references('id')->on('rifa')->onDelete('cascade');

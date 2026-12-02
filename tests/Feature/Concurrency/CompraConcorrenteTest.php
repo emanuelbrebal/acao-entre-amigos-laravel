@@ -43,7 +43,7 @@ it('(a) dois processos no mesmo número: um vence, o outro recebe NumeroIndispon
         ->and(recusadasPorIndisponivel($resultados))->toBe(1)
         ->and($linhas)->toHaveCount(1)
         ->and($linhas->first()->comprado)->toBeTrue()
-        ->and([$a->id, $b->id])->toContain($linhas->first()->comprador);
+        ->and([$a->id, $b->id])->toContain($linhas->first()->comprador_id);
 })->with(range(1, 20))->group('concurrency');
 
 // (b) conjuntos sobrepostos em ordem inversa: o lock em ordem ascendente evita deadlock.
@@ -64,7 +64,7 @@ it('(b) [1,2,3] contra [3,2,1]: sem deadlock, só um vence', function (int $repe
         ->and(sucessos($resultados))->toBe(1)
         ->and(recusadasPorIndisponivel($resultados))->toBe(1)
         ->and($vendidos)->toHaveCount(3)
-        ->and($vendidos->pluck('comprador')->unique())->toHaveCount(1);
+        ->and($vendidos->pluck('comprador_id')->unique())->toHaveCount(1);
 })->with(range(1, 20))->group('concurrency');
 
 // (c) 8 processos disputando o mesmo número.

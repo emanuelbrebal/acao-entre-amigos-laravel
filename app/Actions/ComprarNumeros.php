@@ -74,12 +74,12 @@ class ComprarNumeros
 
             Numero::whereIn('id', $linhas->modelKeys())->update([
                 'comprado' => true,
-                'comprador' => $comprador->getKey(),
+                'comprador_id' => $comprador->getKey(),
             ]);
 
             return $linhas->each(function (Numero $n) use ($comprador) {
                 $n->comprado = true;
-                $n->comprador = $comprador->getKey();
+                $n->comprador_id = $comprador->getKey();
                 $n->syncOriginal();
             });
         });
