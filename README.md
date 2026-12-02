@@ -15,7 +15,7 @@ O objetivo era claro: pegar tudo que eu estava aprendendo no estágio (PHP, Lara
 
 Utilizei a stack clássica e robusta que fundamentou minha base como desenvolvedor:
 
-- **Back-end:** PHP 8.2 e Laravel 11(Framework MVC).
+- **Back-end:** PHP 8.2 e Laravel 12 (Framework MVC).
 - **Front-end:** Blade Templates (Renderização no servidor) e Bootstrap 5 (Estilização).
 - **Interatividade:** JavaScript Vanilla (Manipulação do DOM).
 - **Banco de Dados:** PostgreSQL.
@@ -61,19 +61,24 @@ Olhando hoje para este projeto, com a experiência que adquiri, eu implementaria
 
 ### 📦 Como rodar o projeto
 
+Requisitos: PHP 8.2+ (extensão `pdo_pgsql`), Composer, Node 20+ e PostgreSQL.
+
 ```bash
 # 1. Clone o repositório
-$git clone [https://github.com/emanuelbrebal/acao-entre-amigos.git$](https://github.com/emanuelbrebal/acao-entre-amigos.git$) cd acao-entre-amigos
+git clone https://github.com/emanuelbrebal/acao-entre-amigos-laravel.git
+cd acao-entre-amigos-laravel
 
 # 2. Instale as dependências
-$ composer install
-$ npm install
+composer install
+npm install
 
-# 3. Configure o ambiente
-$cp .env.example .env$ php artisan key:generate
+# 3. Configure o ambiente (ajuste DB_* no .env para o seu Postgres)
+cp .env.example .env
+php artisan key:generate
 
-# 4. Rode as migrações (Criação do Banco)
-$ php artisan migrate
+# 4. Crie o banco `acao` no Postgres e rode migrations + seeds
+php artisan migrate --seed
 
-# 5. Inicie o servidor
-$ php artisan serve
+# 5. Inicie o servidor (em outro terminal: npm run dev)
+php artisan serve
+```
