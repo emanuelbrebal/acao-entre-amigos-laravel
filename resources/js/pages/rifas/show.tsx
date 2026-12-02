@@ -2,6 +2,7 @@ import { Head, Link, router, usePage } from '@inertiajs/react';
 import {
     ArrowLeft,
     CalendarDays,
+    Eraser,
     Gift,
     ImageOff,
     LogIn,
@@ -66,7 +67,7 @@ export default function RifaShow({ rifa, numeros, limite, pode_comprar }: ShowPr
     const qtd = selecionados.size;
 
     const barra = (
-        <div className="superficie-escura fixed inset-x-0 bottom-0 z-20 border-t-2 border-grafite bg-grafite text-papel shadow-[0_-8px_24px_rgb(17_19_21/0.25)]">
+        <div className="superficie-escura fixed inset-x-0 bottom-0 z-20 border-t-2 border-grafite bg-grafite text-papel shadow-[0_-2px_0_rgb(17_19_21)]">
             <div
                 className="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-3 sm:px-6"
                 style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
@@ -93,10 +94,13 @@ export default function RifaShow({ rifa, numeros, limite, pode_comprar }: ShowPr
                         </Aviso>
                     )}
                     <div className="flex items-center justify-between gap-3">
-                        <p className="leading-tight">
-                            <span className="numero-display text-2xl text-accent">{qtd}</span>{' '}
-                            <span className="text-sm text-landing-muted">
-                                {qtd === 1 ? 'número' : 'números'} ·{' '}
+                        <p className="flex items-baseline gap-1.5 leading-tight whitespace-nowrap">
+                            <span className="numero-display text-2xl text-accent">{qtd}</span>
+                            <span className="sr-only text-sm text-landing-muted sm:not-sr-only">
+                                {qtd === 1 ? 'número' : 'números'} ·
+                            </span>
+                            <span aria-hidden="true" className="text-landing-muted sm:hidden">
+                                ·
                             </span>
                             <strong className="numero-display text-xl">
                                 {formatarMoeda(total)}
@@ -108,15 +112,17 @@ export default function RifaShow({ rifa, numeros, limite, pode_comprar }: ShowPr
                                     <Button
                                         variant="ghost"
                                         onClick={limpar}
-                                        className="px-4 text-sm"
+                                        aria-label="Limpar seleção"
+                                        className="px-3 text-sm sm:px-4"
                                     >
-                                        Limpar
+                                        <Eraser aria-hidden="true" className="size-4" />
+                                        <span className="hidden sm:inline">Limpar</span>
                                     </Button>
                                 )}
                                 <Button
                                     disabled={qtd === 0}
                                     onClick={() => setConfirmando(true)}
-                                    className="px-6"
+                                    className="px-4 sm:px-6"
                                 >
                                     <TicketIcon aria-hidden="true" className="size-5" />
                                     Comprar

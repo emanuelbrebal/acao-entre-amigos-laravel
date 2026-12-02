@@ -49,7 +49,7 @@ function Grupo({ titulo, itens }: { titulo: string; itens: CotasDaRifa[] }) {
                                         {c.numeros.map((n) => (
                                             <li
                                                 key={n}
-                                                className="numero-display relative inline-flex h-10 min-w-11 items-center justify-center rounded-tile border-2 border-grafite bg-accent px-2 text-lg text-grafite"
+                                                className="numero-display relative inline-flex h-10 min-w-12 items-center justify-center rounded-tile border-2 border-grafite bg-accent pr-4 pl-3 text-lg text-grafite"
                                             >
                                                 <Check
                                                     className="absolute top-0.5 right-0.5 size-3"

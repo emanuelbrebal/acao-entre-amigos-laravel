@@ -112,7 +112,7 @@ export default function ConfirmarCompraModal({
                             {numeros.map((n) => (
                                 <li
                                     key={n}
-                                    className="numero-display inline-flex h-10 min-w-10 items-center justify-center rounded-tile border-2 border-grafite bg-accent px-2 text-lg text-grafite"
+                                    className="numero-display inline-flex h-10 min-w-10 items-center justify-center rounded-tile border-2 border-grafite bg-azul px-2 text-lg text-branco"
                                 >
                                     {n}
                                 </li>

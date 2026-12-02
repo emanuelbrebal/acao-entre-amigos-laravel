@@ -29,8 +29,6 @@ function Marca({ estado }: { estado: EstadoVisual }) {
     const classe = 'absolute top-0.5 right-0.5 size-3.5';
     if (estado === 'vendido') return <X aria-hidden="true" className={classe} strokeWidth={3} />;
     if (estado === 'meu') return <Check aria-hidden="true" className={classe} strokeWidth={3} />;
-    if (estado === 'selecionado')
-        return <Check aria-hidden="true" className={classe} strokeWidth={3} />;
     return null;
 }
 

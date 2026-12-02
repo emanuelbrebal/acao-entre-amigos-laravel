@@ -1,11 +1,12 @@
 import { Link, router } from '@inertiajs/react';
+import { Ticket } from 'lucide-react';
 
 import { ButtonLink } from '@/components/ui/button';
 import type { AuthUser } from '@/types';
 
 export default function Nav({ user }: { user: AuthUser | null }) {
     const link =
-        'rounded-full px-3 py-2 text-sm font-medium text-landing-fg hover:text-accent focus-visible:outline-2 focus-visible:outline-accent';
+        'inline-flex min-h-11 items-center rounded-full px-2.5 py-2 text-sm font-medium whitespace-nowrap sm:px-3 text-landing-fg hover:text-accent focus-visible:outline-2 focus-visible:outline-accent';
 
     return (
         <header className="fixed inset-x-0 top-4 z-20 flex justify-center px-4">
@@ -15,15 +16,16 @@ export default function Nav({ user }: { user: AuthUser | null }) {
             >
                 <Link
                     href="/"
-                    className="font-display-wide text-lg text-landing-fg focus-visible:outline-2 focus-visible:outline-accent"
+                    className="font-display-wide flex min-h-11 shrink-0 items-center gap-2 text-lg whitespace-nowrap text-landing-fg focus-visible:outline-2 focus-visible:outline-accent"
                 >
-                    Ação entre Amigos
+                    <Ticket aria-hidden="true" className="size-6 text-accent" />
+                    <span className={user ? 'sr-only sm:not-sr-only' : ''}>Ação entre Amigos</span>
                 </Link>
-                <div className="flex items-center gap-1">
-                    <a href="/#como-funciona" className={`${link} hidden md:inline-block`}>
+                <div className="flex min-w-0 items-center gap-0.5 sm:gap-1">
+                    <a href="/#como-funciona" className={`${link} max-md:hidden`}>
                         Como funciona
                     </a>
-                    <a href="/#por-dentro" className={`${link} hidden md:inline-block`}>
+                    <a href="/#por-dentro" className={`${link} max-md:hidden`}>
                         Por dentro
                     </a>
                     {user && (
