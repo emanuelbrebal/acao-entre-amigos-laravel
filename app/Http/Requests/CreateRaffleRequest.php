@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Auth;
 
 class CreateRaffleRequest extends FormRequest
 {
@@ -11,7 +12,8 @@ class CreateRaffleRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        // Só instituição logada cria rifa; a instituição vem da sessão, não do formulário.
+        return Auth::guard('instituicao')->check();
     }
 
     /**
@@ -23,13 +25,12 @@ class CreateRaffleRequest extends FormRequest
     {
         return [
             'titulo_rifa' => 'required|string',
-            'qtd_num' => 'required|numeric|min:1',
+            'qtd_num' => 'required|integer|min:1|max:1000',
             'preco_numeros' => 'required|numeric|max:1000000',
             'premiacao' => 'required|string',
             'data_sorteio' => 'required|date|after:today',
             'hora_sorteio' => 'required|date_format:H:i',
             'imagem' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
-            'id_instituicao' => 'required|numeric|min:1',
         ];
     }
 
@@ -40,8 +41,9 @@ class CreateRaffleRequest extends FormRequest
             'titulo_rifa.string' => 'O título da rifa deve ser um texto.',
 
             'qtd_num.required' => 'A quantidade de cotas é obrigatória.',
-            'qtd_num.numeric' => 'A quantidade de cotas deve ser numérica.',
-            'qtd_num.min' => 'A quantidade de cotas deve ser no mínimo 10.',
+            'qtd_num.integer' => 'A quantidade de cotas deve ser um número inteiro.',
+            'qtd_num.min' => 'A quantidade de cotas deve ser no mínimo 1.',
+            'qtd_num.max' => 'A quantidade de cotas deve ser no máximo 1000.',
 
             'preco_numeros.required' => 'O preço dos números é obrigatório.',
             'preco_numeros.numeric' => 'O preço dos números deve ser numérico.',
@@ -63,9 +65,6 @@ class CreateRaffleRequest extends FormRequest
             'imagem.mimes' => 'A imagem deve ser dos tipos jpeg, png, jpg ou gif.',
             'imagem.max' => 'A imagem não pode ter mais de 2MB.',
 
-            'id_instituicao.required' => 'O ID da instituição é obrigatório.',
-            'id_instituicao.numeric' => 'O ID da instituição deve ser numérico.',
-            'id_instituicao.min' => 'O ID da instituição deve ser no mínimo 1.',
         ];
     }
 }

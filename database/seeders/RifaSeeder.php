@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\Rifa;
+use App\Actions\CriarRifa;
 use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 
@@ -13,7 +13,9 @@ class RifaSeeder extends Seeder
      */
     public function run(): void
     {
-        Rifa::create([
+        $criarRifa = new CriarRifa;
+
+        $criarRifa->execute(1, [
             'titulo_rifa' => 'carro 0km',
             'preco_numeros' => '10',
             'premiacao' => 'peugeot 208 0km',
@@ -21,9 +23,8 @@ class RifaSeeder extends Seeder
             'hora_sorteio' => '14:30',
             'imagem' => 'Peugeot-208-2025-Brasil-17.webp',
             'qtd_num' => '1000',
-            'id_instituicao' => '1',
         ]);
-        Rifa::create([
+        $criarRifa->execute(1, [
             'titulo_rifa' => 'moto 0km',
             'preco_numeros' => '12',
             'premiacao' => 'royal enfield hunter 350cc 0km',
@@ -31,9 +32,8 @@ class RifaSeeder extends Seeder
             'data_sorteio' => Carbon::createFromFormat('d/m/Y', '16/04/2025')->format('Y-m-d'),
             'hora_sorteio' => '12:30',
             'qtd_num' => '25',
-            'id_instituicao' => '1',
         ]);
-        Rifa::create([
+        $criarRifa->execute(1, [
             'titulo_rifa' => 'pintura a óleo',
             'preco_numeros' => '100',
             'premiacao' => 'pintura a óleo feito pelo artista: Askdsao',
@@ -41,9 +41,8 @@ class RifaSeeder extends Seeder
             'data_sorteio' => Carbon::createFromFormat('d/m/Y', '27/04/2025')->format('Y-m-d'),
             'hora_sorteio' => '17:30',
             'qtd_num' => '1000',
-            'id_instituicao' => '1',
         ]);
-        Rifa::create([
+        $criarRifa->execute(2, [
             'titulo_rifa' => 'Kit cozinha',
             'preco_numeros' => '5',
             'premiacao' => 'Jogo de panela e utensilios',
@@ -51,7 +50,6 @@ class RifaSeeder extends Seeder
             'data_sorteio' => Carbon::createFromFormat('d/m/Y', '22/04/2025')->format('Y-m-d'),
             'hora_sorteio' => '22:30',
             'qtd_num' => '10',
-            'id_instituicao' => '2',
         ]);
     }
 }
