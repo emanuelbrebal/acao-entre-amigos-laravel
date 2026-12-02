@@ -15,7 +15,7 @@ it('organizador não compra (403)', function () {
     $rifa = Fabrica::rifa(10);
 
     $this->actingAs(Fabrica::organizador(2))
-        ->post('/buy-raffle-numbers', ['id_rifa' => $rifa->id, 'selecionados' => '1'])
+        ->post("/rifas/{$rifa->id}/comprar", ['numeros' => [1]])
         ->assertForbidden();
 
     expect(Numero::where('comprado', true)->count())->toBe(0);

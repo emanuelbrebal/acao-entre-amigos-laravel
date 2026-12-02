@@ -4,8 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Actions\ComprarNumeros;
 use App\Actions\CriarRifa;
-use App\Exceptions\Compra\CompraException;
-use App\Http\Requests\ComprarNumerosRequest;
 use App\Http\Requests\CreateRaffleRequest;
 use App\Models\Rifa;
 use Illuminate\Http\RedirectResponse;
@@ -94,17 +92,6 @@ class RifaController extends Controller
         } catch (\Exception $e) {
             return redirect()->back()->with('error', 'Falha ao criar rifa.');
         }
-    }
-
-    public function buyRaffleNumbers(ComprarNumerosRequest $request, ComprarNumeros $comprarNumeros): RedirectResponse
-    {
-        try {
-            $comprarNumeros->execute($request->user(), (int) $request->validated('id_rifa'), $request->validated('numeros'));
-        } catch (CompraException $e) {
-            return redirect()->back()->withErrors(['compra' => $e->getMessage()]);
-        }
-
-        return redirect()->back()->with('success', 'Compra realizada com sucesso!');
     }
 
     public function ativar(Rifa $rifa): RedirectResponse

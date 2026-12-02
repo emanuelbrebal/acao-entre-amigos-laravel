@@ -29,5 +29,13 @@ export function useSelecao(limite: number) {
         setLimiteAtingido(false);
     }, []);
 
-    return { selecionados, alternar, limpar, limiteAtingido };
+    /** Mantém só os números que ainda satisfazem o predicado (ex.: continuam livres). */
+    const manter = useCallback((predicado: (numero: number) => boolean) => {
+        setSelecionados((atual) => {
+            const proximo = new Set([...atual].filter(predicado));
+            return proximo.size === atual.size ? atual : proximo;
+        });
+    }, []);
+
+    return { selecionados, alternar, limpar, manter, limiteAtingido };
 }

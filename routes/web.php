@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\CompraController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RifaController;
 use Illuminate\Support\Facades\Route;
@@ -25,7 +26,7 @@ Route::middleware('auth')->group(function () {
 
     // Mutações sempre em POST/PATCH, nunca GET; a autorização está na Policy/FormRequest.
     Route::post('/create-raffle/store', [RifaController::class, 'store'])->name('cadastrarRifa');
-    Route::post('/buy-raffle-numbers', [RifaController::class, 'buyRaffleNumbers'])->name('buyRaffleNumbers');
+    Route::post('/rifas/{rifa}/comprar', [CompraController::class, 'store'])->whereNumber('rifa')->name('rifas.comprar');
     Route::patch('/rifas/{rifa}/ativar', [RifaController::class, 'ativar'])->name('rifas.ativar');
     Route::patch('/rifas/{rifa}/desativar', [RifaController::class, 'desativar'])->name('rifas.desativar');
 });
