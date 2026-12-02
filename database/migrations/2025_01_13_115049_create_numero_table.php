@@ -14,14 +14,18 @@ return new class extends Migration
         Schema::create('numero', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('descricao');
-            $table->boolean('comprado');
+            $table->boolean('comprado')->default(false);
 
             $table->bigInteger('comprador')->nullable();
             $table->foreign('comprador')->references('id')->on('usuarios');
 
             $table->unsignedBigInteger('id_rifa');
-            $table->foreign('id_rifa')->references('id')->on('rifa');
+            $table->foreign('id_rifa')->references('id')->on('rifa')->onDelete('cascade');
             $table->timestamps();
+
+            // Um número existe uma única vez por rifa; é a última linha de defesa contra venda duplicada.
+            $table->unique(['id_rifa', 'descricao']);
+            $table->index(['id_rifa', 'comprado']);
         });
     }
 

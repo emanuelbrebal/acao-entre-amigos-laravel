@@ -40,7 +40,7 @@ class RifaSeeder extends Seeder
             'imagem' => '8db29175529600585e9c88cf43720b42-1737121271.jpg',
             'data_sorteio' => Carbon::createFromFormat('d/m/Y', '27/04/2025')->format('Y-m-d'),
             'hora_sorteio' => '17:30',
-            'qtd_num' => '10000',
+            'qtd_num' => '1000',
             'id_instituicao' => '1',
         ]);
         Rifa::create([

@@ -16,7 +16,7 @@ class Rifa extends Model
         'hora_sorteio',
         'qtd_num',
         'imagem',
-        'id_usuario_vendedor',
+        'id_usuario_vencedor',
         'id_instituicao',
     ];
 
