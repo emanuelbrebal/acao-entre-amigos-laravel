@@ -1,14 +1,19 @@
 import { Link } from '@inertiajs/react';
 import type { ComponentProps } from 'react';
 
-type Variante = 'primary' | 'ghost';
+type Variante = 'primary' | 'ghost' | 'contorno' | 'azul';
 
 const base =
-    'inline-flex items-center justify-center rounded-full border-2 px-6 py-3 text-base font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
+    'inline-flex min-h-11 items-center justify-center gap-2 rounded-full border-2 px-6 py-3 text-base font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50';
 
 const variantes: Record<Variante, string> = {
-    primary: 'border-accent bg-accent text-landing-bg hover:bg-transparent hover:text-accent',
+    // Lima sempre como preenchimento, texto grafite (contraste 15,7:1).
+    primary: 'botao-duro border-grafite bg-accent text-grafite hover:bg-[#d4ff5c]',
+    // Para superfícies escuras (landing, barra fixa).
     ghost: 'border-landing-fg/30 bg-transparent text-landing-fg hover:border-accent hover:text-accent',
+    // Para superfícies claras.
+    contorno: 'botao-duro border-grafite bg-branco text-grafite hover:bg-papel',
+    azul: 'botao-duro border-grafite bg-azul text-branco hover:bg-azul-escuro',
 };
 
 export function classesDoBotao(variant: Variante = 'primary', extra = '') {
