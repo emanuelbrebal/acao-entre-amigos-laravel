@@ -46,7 +46,7 @@ describe('landing', () => {
         await user.tab();
         expect(screen.getByRole('link', { name: 'Pular para o conteúdo' })).toHaveFocus();
         await user.tab();
-        expect(screen.getByRole('link', { name: 'Ação entre Amigos' })).toHaveFocus();
+        expect(screen.getByRole('link', { name: 'Cravei!' })).toHaveFocus();
         await user.tab();
         await user.tab();
         await user.tab();

@@ -19,7 +19,7 @@ export default function Nav({ user }: { user: AuthUser | null }) {
                     className="font-display-wide flex min-h-11 shrink-0 items-center gap-2 text-lg whitespace-nowrap text-landing-fg focus-visible:outline-2 focus-visible:outline-accent"
                 >
                     <Ticket aria-hidden="true" className="size-6 text-accent" />
-                    <span className={user ? 'sr-only sm:not-sr-only' : ''}>Ação entre Amigos</span>
+                    <span className={user ? 'sr-only sm:not-sr-only' : ''}>Cravei!</span>
                 </Link>
                 <div className="flex min-w-0 items-center gap-0.5 sm:gap-1">
                     <a href="/#como-funciona" className={`${link} max-md:hidden`}>

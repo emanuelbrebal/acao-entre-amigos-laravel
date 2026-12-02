@@ -12,7 +12,7 @@ export default function AuthLayout({ title, children }: PropsWithChildren<{ titl
                     href="/"
                     className="font-display-wide self-start text-xl text-papel hover:text-accent"
                 >
-                    Ação entre Amigos
+                    Cravei!
                 </Link>
                 <Ticket
                     as="div"

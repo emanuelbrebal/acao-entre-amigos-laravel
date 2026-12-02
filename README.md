@@ -1,11 +1,13 @@
-# 🎟️ Ação entre amigos
+# 🎟️ Cravei!
+
+> **Cravei!** é o novo nome do projeto que nasceu como **Ação entre amigos** (o repositório mantém o nome antigo).
 
 > Plataforma Full Stack para gestão de rifas digitais.
 > **Contexto:** Este projeto foi um marco fundamental na minha jornada, desenvolvido para consolidar os conhecimentos adquiridos no início do meu estágio em desenvolvimento Web.
 
 ### 💻 Sobre o Projeto (A Jornada)
 
-O **Ação entre amigos** nasceu não apenas para resolver o problema de gestão de rifas manuais, mas principalmente como meu **primeiro grande desafio Full Stack**.
+O **Cravei!** (antes **Ação entre amigos**) nasceu não apenas para resolver o problema de gestão de rifas manuais, mas principalmente como meu **primeiro grande desafio Full Stack**.
 
 O objetivo era claro: pegar tudo que eu estava aprendendo no estágio (PHP, Laravel, MVC) e aplicar em um produto real, do zero. Foi neste projeto que saí da teoria e entendi, na prática, como conectar um front-end dinâmico a um banco de dados relacional, lidando com regras de negócio reais.
 

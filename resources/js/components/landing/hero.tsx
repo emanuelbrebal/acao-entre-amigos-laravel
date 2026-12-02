@@ -16,10 +16,13 @@ export default function Hero({ logado }: { logado: boolean }) {
                 </p>
                 <h1
                     id="titulo-hero"
-                    className="font-display-wide text-5xl leading-none sm:text-7xl"
+                    className="font-display-wide text-6xl leading-none sm:text-8xl"
                 >
-                    Ação entre <span className="text-accent">amigos</span>
+                    Cravei<span className="text-accent">!</span>
                 </h1>
+                <p className="font-display-wide -mt-4 text-xl text-landing-fg sm:text-2xl">
+                    Ação entre amigos, do jeito digital.
+                </p>
                 <p className="max-w-xl text-lg text-landing-muted">
                     Instituições criam a campanha. Compradores escolhem os números. Cada número tem
                     um dono só.

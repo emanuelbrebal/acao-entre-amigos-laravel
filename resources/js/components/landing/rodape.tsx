@@ -4,7 +4,7 @@ export default function Rodape() {
     return (
         <footer className="mx-auto w-full max-w-[1120px] border-t-2 border-landing-fg/15 px-6 py-10 text-sm text-landing-muted">
             <p className="mb-2">
-                Ação entre amigos · projeto de portfólio de Emanuel Brebal ·{' '}
+                Cravei! · ação entre amigos digital · projeto de portfólio de Emanuel Brebal ·{' '}
                 <a
                     href={REPO_URL}
                     target="_blank"
