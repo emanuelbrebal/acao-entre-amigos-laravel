@@ -8,8 +8,8 @@
 | processos larguem juntos e executa o alvo. Imprime uma linha "RESULT:{json}".
 */
 
-use App\Http\Controllers\RifaController;
 use Illuminate\Contracts\Console\Kernel;
+use Illuminate\Contracts\Http\Kernel as HttpKernel;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -28,14 +28,20 @@ try {
     $args = $payload['args'];
 
     $run = match ($target) {
-        'controller' => function () use ($args) {
+        // Rota real POST /buy-raffle-numbers pelo kernel HTTP (middleware, request, controller e Action).
+        'http' => function () use ($app, $args) {
             $user = \App\Models\Usuarios::findOrFail($args['usuario_id']);
             Auth::guard('usuarios')->setUser($user);
             $request = Request::create('/buy-raffle-numbers', 'POST', [
                 'id_rifa' => $args['rifa_id'],
                 'selecionados' => implode(', ', $args['numeros']),
             ]);
-            app(RifaController::class)->buyRaffleNumbers($request);
+            $app->make(HttpKernel::class)->handle($request);
+
+            if (! session()->has('success')) {
+                $erros = session('errors')?->all() ?? [];
+                throw new RuntimeException('compra recusada: '.implode(' | ', $erros));
+            }
         },
         default => throw new InvalidArgumentException("alvo desconhecido: {$target}"),
     };

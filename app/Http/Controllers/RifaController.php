@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\ComprarNumeros;
 use App\Actions\CriarRifa;
+use App\Exceptions\Compra\CompraException;
+use App\Http\Requests\ComprarNumerosRequest;
 use App\Http\Requests\CreateRaffleRequest;
 use App\Models\Numero;
 use Illuminate\Http\Request;
@@ -46,19 +49,15 @@ class RifaController extends Controller
         return $selecionados;
     }
 
-    public function buyRaffleNumbers(Request $request)
+    public function buyRaffleNumbers(ComprarNumerosRequest $request, ComprarNumeros $comprarNumeros)
     {
-        $user = Auth::guard('usuarios')->user();
-        $idRifa = $request->input('id_rifa');
-        $selecionados = explode(', ', $request->input('selecionados'));
+        $comprador = Auth::guard('usuarios')->user();
+        abort_unless($comprador, 403);
 
-        foreach ($selecionados as $numero) {
-            Numero::create([
-                'descricao' => trim($numero),
-                'id_rifa' => $idRifa,
-                'comprado' => true,
-                'comprador' => $user->id,
-            ]);
+        try {
+            $comprarNumeros->execute($comprador, (int) $request->validated('id_rifa'), $request->validated('numeros'));
+        } catch (CompraException $e) {
+            return redirect()->back()->withErrors(['compra' => $e->getMessage()]);
         }
 
         return redirect()->back()->with('success', 'Compra realizada com sucesso!');

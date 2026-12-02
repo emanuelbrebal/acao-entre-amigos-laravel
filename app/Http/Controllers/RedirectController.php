@@ -65,7 +65,8 @@ class RedirectController extends Controller
         $numerosComprados = Numero::where('id_rifa', $id)->where('comprado', true)->get(['descricao', 'comprador']);
         $numerosCompradosArray = $numerosComprados->toArray();
         $rifasDisponiveis = $qtdNum - $numerosComprados->count();
-        $userID = Auth::guard('usuarios')->user()->id;
+        // Pode ser null: a página também abre para instituição (outro guard).
+        $userID = Auth::guard('usuarios')->id();
 
         return view('rifa', compact('rifa', 'numero', 'instituicao', 'qtdNum', 'numerosComprados', 'rifasDisponiveis', 'numerosCompradosArray', 'userID'));
     }

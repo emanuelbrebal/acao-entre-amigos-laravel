@@ -1,78 +1,41 @@
 <?php
 
-use App\Models\Instituicao;
 use App\Models\Numero;
-use App\Models\Rifa;
-use App\Models\Usuarios;
+use Tests\Support\Fabrica;
 use Tests\Support\ParallelRunner;
-
-function criarCompradorConcorrente(int $n): Usuarios
-{
-    return Usuarios::create([
-        'nome' => "Comprador {$n}",
-        'cpf' => str_pad((string) $n, 11, '0', STR_PAD_LEFT),
-        'email' => "comprador{$n}@teste.dev",
-        'password' => bcrypt("senha{$n}"),
-        'celular' => '82999999999',
-        'endereco' => "Rua {$n}",
-    ]);
-}
-
-function criarRifaConcorrente(): Rifa
-{
-    $instituicao = Instituicao::firstOrCreate(['cnpj' => '12345678000199'], [
-        'nome' => 'Instituição Teste',
-        'email' => 'inst@teste.dev',
-        'celular' => '82999999999',
-        'endereco' => 'Rua da Instituição',
-        'password' => bcrypt('x'),
-    ]);
-
-    return Rifa::create([
-        'titulo_rifa' => 'Rifa concorrente',
-        'preco_numeros' => '10',
-        'premiacao' => 'Prêmio',
-        'data_sorteio' => now()->addMonth()->toDateString(),
-        'qtd_num' => 100,
-        'id_instituicao' => $instituicao->id,
-    ]);
-}
 
 const RODADAS_CONCORRENCIA = 20;
 
 /*
-| Reproduz a venda duplicada: dois processos reais compram o MESMO número da
-| mesma rifa ao mesmo tempo. O comportamento correto é exatamente 1 sucesso e
-| exatamente 1 linha em `numero`.
-|
-| O código atual (RifaController::buyRaffleNumbers) cria Numero em loop, sem
-| transação, lock nem unique, então a corrida acontece. Rodamos 20 rodadas e
-| exigimos que NENHUMA duplique; basta uma rodada duplicada para o teste falhar.
-| Marcado  até a AEA-07 (CI verde enquanto o bug existe).
+| Dois processos reais compram o MESMO número da mesma rifa ao mesmo tempo,
+| pela rota real (POST /buy-raffle-numbers). Correto: exatamente 1 sucesso e
+| exatamente 1 linha vendida. Rodamos 20 rodadas; nenhuma pode violar.
+| (A AEA-07 amplia os cenários: ordem inversa, 8 processos, números disjuntos.)
 */
 it('permite exatamente uma compra do mesmo número com dois processos simultâneos', function () {
-    $a = criarCompradorConcorrente(1);
-    $b = criarCompradorConcorrente(2);
+    $a = Fabrica::comprador(1);
+    $b = Fabrica::comprador(2);
 
-    $duplicadas = [];
+    $violacoes = [];
 
     foreach (range(1, RODADAS_CONCORRENCIA) as $rodada) {
-        $rifa = criarRifaConcorrente();
+        $rifa = Fabrica::rifa();
 
         $resultados = ParallelRunner::run([
-            ['target' => 'controller', 'args' => ['usuario_id' => $a->id, 'rifa_id' => $rifa->id, 'numeros' => [5]]],
-            ['target' => 'controller', 'args' => ['usuario_id' => $b->id, 'rifa_id' => $rifa->id, 'numeros' => [5]]],
+            ['target' => 'http', 'args' => ['usuario_id' => $a->id, 'rifa_id' => $rifa->id, 'numeros' => [5]]],
+            ['target' => 'http', 'args' => ['usuario_id' => $b->id, 'rifa_id' => $rifa->id, 'numeros' => [5]]],
         ]);
 
         $sucessos = count(array_filter($resultados, fn ($r) => $r['ok']));
-        $linhas = Numero::where('id_rifa', $rifa->id)->where('descricao', 5)->count();
+        $vendidas = Numero::where('id_rifa', $rifa->id)->where('descricao', 5)->where('comprado', true)->count();
+        $total = Numero::where('id_rifa', $rifa->id)->where('descricao', 5)->count();
 
-        if ($sucessos !== 1 || $linhas !== 1) {
-            $duplicadas[] = "rodada {$rodada}: {$sucessos} sucesso(s), {$linhas} linha(s)";
+        if ($sucessos !== 1 || $vendidas !== 1 || $total !== 1) {
+            $violacoes[] = "rodada {$rodada}: {$sucessos} sucesso(s), {$vendidas} vendida(s), {$total} linha(s); ".json_encode($resultados);
         }
     }
 
-    fwrite(STDERR, sprintf("\n[concorrencia] %d de %d rodadas violaram a unicidade\n", count($duplicadas), RODADAS_CONCORRENCIA));
+    fwrite(STDERR, sprintf("\n[concorrencia] %d de %d rodadas violaram a unicidade\n", count($violacoes), RODADAS_CONCORRENCIA));
 
-    expect($duplicadas)->toBeEmpty();
+    expect($violacoes)->toBeEmpty();
 })->group('concurrency');
