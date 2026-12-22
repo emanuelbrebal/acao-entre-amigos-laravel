@@ -7,10 +7,11 @@ use Illuminate\Database\Eloquent\Model;
 class Numero extends Model
 {
     protected $table = 'numero';
+
     protected $fillable = [
         'descricao',
         'comprado',
-        'comprador',
+        'comprador_id',
         'id_rifa',
     ];
 
@@ -19,8 +20,8 @@ class Numero extends Model
         return $this->belongsTo(Rifa::class, 'id_rifa');
     }
 
-    public function comprador()
+    public function usuario()
     {
-        return $this->belongsTo(Usuarios::class, 'comprador', 'id');
+        return $this->belongsTo(User::class, 'comprador_id');
     }
 }
