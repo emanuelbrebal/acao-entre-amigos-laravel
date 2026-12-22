@@ -1,8 +1,9 @@
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Head, Link, useForm, usePage } from '@inertiajs/react';
 import type { FormEvent } from 'react';
 
 import Field from '@/components/field';
 import AuthLayout from '@/layouts/auth-layout';
+import type { SharedData } from '@/types';
 
 type Papel = 'comprador' | 'organizador';
 
@@ -12,6 +13,7 @@ const PAPEIS: { valor: Papel; titulo: string; descricao: string }[] = [
 ];
 
 export default function Register({ papel }: { papel?: Papel | null }) {
+    const { demo } = usePage<SharedData>().props;
     const form = useForm<{
         name: string;
         email: string;
@@ -32,6 +34,21 @@ export default function Register({ papel }: { papel?: Papel | null }) {
             onFinish: () => form.reset('password', 'password_confirmation'),
         });
     };
+
+    if (demo) {
+        return (
+            <AuthLayout title="Criar conta">
+                <Head title="Criar conta" />
+                <p className="text-tinta-suave">
+                    Na demonstração o cadastro fica desligado. Use os botões da{' '}
+                    <Link href="/#entrar" className="font-medium text-azul underline">
+                        página inicial
+                    </Link>{' '}
+                    para entrar.
+                </p>
+            </AuthLayout>
+        );
+    }
 
     return (
         <AuthLayout title="Criar conta">
