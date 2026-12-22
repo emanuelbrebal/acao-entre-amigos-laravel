@@ -28,4 +28,6 @@ RUN COMPOSER_ALLOW_SUPERUSER=1 composer dump-autoload --no-dev --optimize \
 
 ENV PORT=8080
 EXPOSE 8080
+RUN chmod +x docker/entrypoint.sh
+ENTRYPOINT ["/app/docker/entrypoint.sh"]
 CMD ["apache2ctl", "-D", "FOREGROUND"]
