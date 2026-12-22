@@ -8,6 +8,7 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -24,6 +25,12 @@ class RegisteredUserController extends Controller
 
     public function store(RegisterRequest $request): RedirectResponse
     {
+        if (config('demo.enabled')) {
+            throw ValidationException::withMessages([
+                'email' => 'Na demonstração o cadastro fica desligado. Use os botões da página inicial para entrar.',
+            ]);
+        }
+
         $dados = $request->validated();
 
         $user = new User(['name' => $dados['name'], 'email' => $dados['email'], 'password' => $dados['password']]);

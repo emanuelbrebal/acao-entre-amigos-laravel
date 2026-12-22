@@ -86,7 +86,7 @@ class RifaController extends Controller
         $dados = $request->validated();
 
         // Nome gerado pelo Laravel (hash), no disk `public` (requer `php artisan storage:link`).
-        $dados['imagem'] = $request->file('imagem')->store('rifas', 'public');
+        $dados['imagem'] = $request->file('imagem')?->store('rifas', 'public');
 
         $criarRifa->execute($request->user()->id, $dados);
 

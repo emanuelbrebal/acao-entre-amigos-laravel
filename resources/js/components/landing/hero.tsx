@@ -41,7 +41,7 @@ function BilheteDemo() {
                     <div className="flex items-baseline justify-between gap-3">
                         <p className="font-display-wide text-xl text-grafite">Bicicleta aro 29</p>
                         <p className="text-sm whitespace-nowrap text-tinta-suave">
-                            Sorteio em 20/12
+                            Sorteio em breve
                         </p>
                     </div>
 

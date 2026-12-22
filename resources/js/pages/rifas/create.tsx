@@ -1,11 +1,13 @@
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Head, Link, useForm, usePage } from '@inertiajs/react';
 import type { FormEvent } from 'react';
 
 import Field from '@/components/field';
 import Ticket from '@/components/ui/ticket';
 import AppLayout, { TituloPagina } from '@/layouts/app-layout';
+import type { SharedData } from '@/types';
 
 export default function CriarRifa({ max_numeros }: { max_numeros: number }) {
+    const { demo } = usePage<SharedData>().props;
     const form = useForm<{
         titulo_rifa: string;
         premiacao: string;
@@ -105,15 +107,21 @@ export default function CriarRifa({ max_numeros }: { max_numeros: number }) {
                         error={form.errors.hora_sorteio}
                         required
                     />
-                    <Field
-                        label="Imagem do prêmio (até 2 MB)"
-                        name="imagem"
-                        type="file"
-                        accept="image/*"
-                        onChange={(e) => form.setData('imagem', e.target.files?.[0] ?? null)}
-                        error={form.errors.imagem}
-                        required
-                    />
+                    {demo ? (
+                        <p className="text-sm text-tinta-suave">
+                            Na demonstração a rifa é criada sem imagem.
+                        </p>
+                    ) : (
+                        <Field
+                            label="Imagem do prêmio (até 2 MB)"
+                            name="imagem"
+                            type="file"
+                            accept="image/*"
+                            onChange={(e) => form.setData('imagem', e.target.files?.[0] ?? null)}
+                            error={form.errors.imagem}
+                            required
+                        />
+                    )}
                     <button
                         type="submit"
                         disabled={form.processing}

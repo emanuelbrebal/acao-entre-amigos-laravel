@@ -79,3 +79,34 @@ it('demo:reset não apaga nada com APP_DEMO desligado', function () {
 
     expect($antes->fresh())->not->toBeNull();
 });
+
+it('não aceita cadastro na demo', function () {
+    $this->post('/registro', [
+        'name' => 'Visitante', 'email' => 'visitante@example.com', 'role' => 'comprador',
+        'password' => 'senha-segura', 'password_confirmation' => 'senha-segura',
+    ])->assertSessionHasErrors('email');
+
+    expect(User::where('email', 'visitante@example.com')->exists())->toBeFalse();
+});
+
+it('cria rifa sem imagem e recusa upload na demo', function () {
+    Illuminate\Support\Facades\Storage::fake('public');
+    $this->post('/demo/organizador');
+    $dados = [
+        'titulo_rifa' => 'Cesta', 'qtd_num' => 10, 'preco_numeros' => 5, 'premiacao' => 'Cesta de café',
+        'data_sorteio' => now()->addDays(10)->format('Y-m-d'), 'hora_sorteio' => '10:00',
+    ];
+
+    $this->post('/rifas', [...$dados, 'imagem' => Illuminate\Http\UploadedFile::fake()->image('x.jpg')])
+        ->assertSessionHasErrors('imagem');
+    $this->post('/rifas', [...$dados, 'imagem' => ''])->assertSessionHasNoErrors();
+
+    expect(Rifa::where('titulo_rifa', 'Cesta')->value('imagem'))->toBeNull()
+        ->and(Illuminate\Support\Facades\Storage::disk('public')->allFiles())->toBeEmpty();
+});
+
+it('gera URL https atrás do proxy do provedor', function () {
+    $this->get('/', ['X-Forwarded-Proto' => 'https'])->assertOk();
+
+    expect(url('/x'))->toStartWith('https://');
+});

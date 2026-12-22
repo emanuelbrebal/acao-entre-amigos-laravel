@@ -30,7 +30,8 @@ class CriarRifaRequest extends FormRequest
             'premiacao' => 'required|string|max:255',
             'data_sorteio' => 'required|date|after:today',
             'hora_sorteio' => 'required|date_format:H:i',
-            'imagem' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
+            // Na demonstração ninguém envia arquivo: o disco do provedor é público e temporário.
+            'imagem' => config('demo.enabled') ? 'prohibited' : 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
         ];
     }
 
@@ -60,6 +61,7 @@ class CriarRifaRequest extends FormRequest
             'hora_sorteio.required' => 'O campo "Hora do Sorteio" é obrigatório.',
             'hora_sorteio.date_format' => 'O campo "Hora do Sorteio" deve ser uma hora válida no formato HH:mm (exemplo: 14:30).',
 
+            'imagem.prohibited' => 'Na demonstração o envio de imagem fica desligado.',
             'imagem.required' => 'A imagem é obrigatória.',
             'imagem.image' => 'A imagem deve ser um arquivo de imagem.',
             'imagem.mimes' => 'A imagem deve ser dos tipos jpeg, png, jpg ou webp.',
