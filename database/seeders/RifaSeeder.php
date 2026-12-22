@@ -14,8 +14,8 @@ class RifaSeeder extends Seeder
     public function run(): void
     {
         $criarRifa = new CriarRifa;
-        $casaAcacia = User::where('email', 'casadaacacia@gmail.com')->firstOrFail()->id;
-        $casaJambeiro = User::where('email', 'jamboebom@gmail.com')->firstOrFail()->id;
+        $casaAcacia = User::where('email', 'casadaacacia@example.com')->firstOrFail()->id;
+        $casaJambeiro = User::where('email', 'jamboebom@example.com')->firstOrFail()->id;
 
         $criarRifa->execute($casaAcacia, [
             'titulo_rifa' => 'Carro 0 km',

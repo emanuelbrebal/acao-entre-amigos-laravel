@@ -1,11 +1,10 @@
 import { useState } from 'react';
 
+import BotaoEntrar from '@/components/botao-entrar';
 import NumberGrid from '@/components/number-grid';
 import { ButtonLink } from '@/components/ui/button';
 import Ticket, { NumeroBilhete } from '@/components/ui/ticket';
 import type { NumeroRifa } from '@/types/rifa';
-
-import { LOGIN_COMPRADOR, LOGIN_ORGANIZADOR } from './constantes';
 
 const VENDIDOS = new Set([3, 8, 11, 14, 19, 22, 27]);
 const MEUS = new Set([6, 25]);
@@ -95,12 +94,12 @@ export default function Hero({ logado }: { logado: boolean }) {
                             <ButtonLink href="/rifas">Ver rifas</ButtonLink>
                         ) : (
                             <>
-                                <ButtonLink href={LOGIN_ORGANIZADOR}>
+                                <BotaoEntrar papel="organizador">
                                     Entrar como instituição
-                                </ButtonLink>
-                                <ButtonLink href={LOGIN_COMPRADOR} variant="contorno">
+                                </BotaoEntrar>
+                                <BotaoEntrar papel="comprador" variant="contorno">
                                     Entrar como comprador
-                                </ButtonLink>
+                                </BotaoEntrar>
                             </>
                         )}
                     </div>
