@@ -145,11 +145,15 @@ O seed cria três usuários fictícios, todos com a senha `password`:
 
 | Papel | E-mail |
 |---|---|
-| Comprador | `laraveloso@gmail.com` |
-| Instituição | `casadaacacia@gmail.com` |
-| Instituição | `jamboebom@gmail.com` |
+| Comprador | `laraveloso@example.com` |
+| Instituição | `casadaacacia@example.com` |
+| Instituição | `jamboebom@example.com` |
 
 As rifas de exemplo têm sorteio entre 18 e 40 dias depois da data em que o seed roda.
+
+### Modo demonstração
+
+Com `APP_DEMO=true`, os botões da página inicial entram direto na conta demo e as contas do seed não trocam nome nem e-mail. `php artisan demo:reset` **apaga usuários, rifas e compras** e recria os dados; fora do modo demo, o comando se recusa a rodar.
 
 ## Testes e CI
 

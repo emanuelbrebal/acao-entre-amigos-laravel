@@ -12,11 +12,11 @@ import {
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 
 import ConfirmarCompraModal from '@/components/confirmar-compra-modal';
-import { LOGIN_COMPRADOR } from '@/components/landing/constantes';
+import BotaoEntrar from '@/components/botao-entrar';
 import NumberGrid from '@/components/number-grid';
 import { BarraLivres } from '@/components/rifa-card';
 import { Aviso } from '@/components/ui/aviso';
-import { Button, ButtonLink } from '@/components/ui/button';
+import { Button } from '@/components/ui/button';
 import Ticket, { NumeroBilhete } from '@/components/ui/ticket';
 import { useSelecao } from '@/hooks/use-selecao';
 import AppLayout from '@/layouts/app-layout';
@@ -129,10 +129,10 @@ export default function RifaShow({ rifa, numeros, limite, pode_comprar }: ShowPr
                                 </Button>
                             </div>
                         ) : (
-                            <ButtonLink href={LOGIN_COMPRADOR} className="px-5 text-sm">
+                            <BotaoEntrar papel="comprador" className="px-5 text-sm">
                                 <LogIn aria-hidden="true" className="size-4" />
                                 Entrar para comprar
-                            </ButtonLink>
+                            </BotaoEntrar>
                         )}
                     </div>
                     {!pode_comprar && (

@@ -8,23 +8,19 @@ use Illuminate\Database\Seeder;
 class UserSeeder extends Seeder
 {
     /**
-     * Usuários fictícios para desenvolvimento (senha: "password").
+     * Usuários fictícios (senha: "password"). Sem factory: o Faker é
+     * dependência de desenvolvimento e não existe na imagem de produção.
      */
     public function run(): void
     {
-        User::factory()->comprador()->create([
-            'name' => 'Lara Veloso',
-            'email' => 'laraveloso@gmail.com',
-        ]);
+        $contas = [
+            ['Lara Veloso', 'laraveloso@example.com', User::ROLE_COMPRADOR],
+            ['Casa da Acácia', 'casadaacacia@example.com', User::ROLE_ORGANIZADOR],
+            ['Casa do Jambeiro', 'jamboebom@example.com', User::ROLE_ORGANIZADOR],
+        ];
 
-        User::factory()->organizador()->create([
-            'name' => 'Casa da Acácia',
-            'email' => 'casadaacacia@gmail.com',
-        ]);
-
-        User::factory()->organizador()->create([
-            'name' => 'Casa do Jambeiro',
-            'email' => 'jamboebom@gmail.com',
-        ]);
+        foreach ($contas as [$nome, $email, $papel]) {
+            User::forceCreate(['name' => $nome, 'email' => $email, 'password' => 'password', 'role' => $papel]);
+        }
     }
 }

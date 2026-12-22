@@ -23,6 +23,7 @@ class HandleInertiaRequests extends Middleware
     {
         return [
             ...parent::share($request),
+            'demo' => (bool) config('demo.enabled'),
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),
                 'numeros_indisponiveis' => fn () => $request->session()->get('numeros_indisponiveis', []),

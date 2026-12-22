@@ -5,11 +5,12 @@ import { describe, expect, it, vi } from 'vitest';
 import Welcome from '@/pages/welcome';
 
 let usuario: { id: number; name: string; email: string; role: 'comprador' } | null = null;
+let demo = false;
 
 vi.mock('@inertiajs/react', () => ({
     Head: () => null,
     router: { post: vi.fn() },
-    usePage: () => ({ props: { auth: { user: usuario } } }),
+    usePage: () => ({ props: { auth: { user: usuario }, demo } }),
     Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
         <a href={href} {...rest}>
             {children}
@@ -36,6 +37,20 @@ describe('landing', () => {
         expect(screen.getByRole('banner')).toBeInTheDocument();
         expect(screen.getByRole('main')).toBeInTheDocument();
         expect(screen.getByRole('contentinfo')).toBeInTheDocument();
+    });
+
+    it('com a demo ligada, os botões entram direto na conta demo', () => {
+        usuario = null;
+        demo = true;
+        render(<Welcome />);
+        demo = false;
+
+        screen
+            .getAllByRole('link', { name: 'Entrar como instituição' })
+            .forEach((a) => expect(a).toHaveAttribute('href', '/demo/organizador'));
+        screen
+            .getAllByRole('link', { name: 'Entrar como comprador' })
+            .forEach((a) => expect(a).toHaveAttribute('href', '/demo/comprador'));
     });
 
     it('a ordem de Tab começa no skip link, depois a nav e os CTAs', async () => {

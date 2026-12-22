@@ -1,20 +1,18 @@
-import { ButtonLink } from '@/components/ui/button';
+import BotaoEntrar from '@/components/botao-entrar';
 import Ticket from '@/components/ui/ticket';
-
-import { LOGIN_COMPRADOR, LOGIN_ORGANIZADOR } from './constantes';
 
 const contas = [
     {
         quem: 'Instituição',
         texto: 'Crie uma rifa, acompanhe as vendas e ative ou pause campanhas.',
-        href: LOGIN_ORGANIZADOR,
+        papel: 'organizador' as const,
         acao: 'Entrar como instituição',
         variante: 'primary' as const,
     },
     {
         quem: 'Comprador',
         texto: 'Escolha números numa grade de verdade e veja suas cotas depois.',
-        href: LOGIN_COMPRADOR,
+        papel: 'comprador' as const,
         acao: 'Entrar como comprador',
         variante: 'contorno' as const,
     },
@@ -50,9 +48,13 @@ export default function EntreSemCadastro({ logado }: { logado: boolean }) {
                                     {c.quem}
                                 </h3>
                                 <p className="text-tinta-suave">{c.texto}</p>
-                                <ButtonLink href={c.href} variant={c.variante} className="mt-auto">
+                                <BotaoEntrar
+                                    papel={c.papel}
+                                    variant={c.variante}
+                                    className="mt-auto"
+                                >
                                     {c.acao}
-                                </ButtonLink>
+                                </BotaoEntrar>
                             </div>
                         </Ticket>
                     </li>
