@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Actions\CriarRifa;
 use App\Models\User;
-use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 
 class RifaSeeder extends Seeder
@@ -19,38 +18,38 @@ class RifaSeeder extends Seeder
         $casaJambeiro = User::where('email', 'jamboebom@gmail.com')->firstOrFail()->id;
 
         $criarRifa->execute($casaAcacia, [
-            'titulo_rifa' => 'carro 0km',
+            'titulo_rifa' => 'Carro 0 km',
             'preco_numeros' => '10',
-            'premiacao' => 'peugeot 208 0km',
-            'data_sorteio' => Carbon::createFromFormat('d/m/Y', '16/04/2025')->format('Y-m-d'),
+            'premiacao' => 'Peugeot 208 0 km',
+            'data_sorteio' => now()->addDays(18)->format('Y-m-d'),
             'hora_sorteio' => '14:30',
             'imagem' => 'Peugeot-208-2025-Brasil-17.webp',
             'qtd_num' => '1000',
         ]);
         $criarRifa->execute($casaAcacia, [
-            'titulo_rifa' => 'moto 0km',
+            'titulo_rifa' => 'Moto 0 km',
             'preco_numeros' => '12',
-            'premiacao' => 'royal enfield hunter 350cc 0km',
+            'premiacao' => 'Royal Enfield Hunter 350 0 km',
             'imagem' => 'Hunter-350-Branca.avif',
-            'data_sorteio' => Carbon::createFromFormat('d/m/Y', '16/04/2025')->format('Y-m-d'),
+            'data_sorteio' => now()->addDays(25)->format('Y-m-d'),
             'hora_sorteio' => '12:30',
             'qtd_num' => '25',
         ]);
         $criarRifa->execute($casaAcacia, [
-            'titulo_rifa' => 'pintura a óleo',
+            'titulo_rifa' => 'Pintura a óleo',
             'preco_numeros' => '100',
-            'premiacao' => 'pintura a óleo feito pelo artista: Askdsao',
+            'premiacao' => 'Pintura a óleo de um artista local',
             'imagem' => '8db29175529600585e9c88cf43720b42-1737121271.jpg',
-            'data_sorteio' => Carbon::createFromFormat('d/m/Y', '27/04/2025')->format('Y-m-d'),
+            'data_sorteio' => now()->addDays(32)->format('Y-m-d'),
             'hora_sorteio' => '17:30',
             'qtd_num' => '1000',
         ]);
         $criarRifa->execute($casaJambeiro, [
             'titulo_rifa' => 'Kit cozinha',
             'preco_numeros' => '5',
-            'premiacao' => 'Jogo de panela e utensilios',
+            'premiacao' => 'Jogo de panelas e utensílios',
             'imagem' => 'KIT00000150_1.png',
-            'data_sorteio' => Carbon::createFromFormat('d/m/Y', '22/04/2025')->format('Y-m-d'),
+            'data_sorteio' => now()->addDays(40)->format('Y-m-d'),
             'hora_sorteio' => '22:30',
             'qtd_num' => '10',
         ]);

@@ -65,5 +65,5 @@ jobs:
       - name: Pest (testes rápidos)
         run: ./vendor/bin/pest --exclude-group=concurrency
 
-      - name: Pest (grupo concurrency: processos reais contra o Postgres)
+      - name: "Pest (grupo concurrency: processos reais contra o Postgres)"
         run: ./vendor/bin/pest --group=concurrency

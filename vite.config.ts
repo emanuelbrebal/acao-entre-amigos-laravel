@@ -4,12 +4,19 @@ import laravel from 'laravel-vite-plugin';
 import path from 'node:path';
 import { defineConfig } from 'vitest/config';
 
+// O plugin do Laravel recusa subir o servidor do Vite em CI; o Vitest não precisa dele.
+const emTeste = Boolean(process.env.VITEST);
+
 export default defineConfig({
     plugins: [
-        laravel({
-            input: ['resources/css/app.css', 'resources/js/app.tsx'],
-            refresh: true,
-        }),
+        ...(emTeste
+            ? []
+            : [
+                  laravel({
+                      input: ['resources/css/app.css', 'resources/js/app.tsx'],
+                      refresh: true,
+                  }),
+              ]),
         react(),
         tailwindcss(),
     ],
